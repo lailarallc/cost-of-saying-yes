@@ -15,7 +15,6 @@ model/defaults.py:11	new_store_allowance_per_sku_per_door: 10.00	10	Walmart new-
 model/defaults.py:13	units_per_case: 40	40	Walmart free-fill units per case (back-solved from Cinderhaven $86,400)	constant RETAILER_DEFAULTS.walmart	assumption	no
 model/defaults.py:14	broker_commission_rate: 0.05	5	broker commission rate	constant RETAILER_DEFAULTS.walmart	assumption	no
 model/defaults.py:15	ops_overhead_monthly: 3232.00	3232	Walmart ops overhead per month ($38,784/yr, 1,200 doors)	constant RETAILER_DEFAULTS.walmart	assumption	no
-model/defaults.py:66	gross_revenue_year1: 499_200	499200	gross revenue year 1, Cinderhaven Walmart launch example	model/calculator.py calculate_scenario on example inputs (realistic); pinned constant	fixed-input	yes
 model/defaults.py:67	upfront_allowances: -48_000	-48000	new-store allowances, year 1	model/calculator.py on example inputs	fixed-input	no
 model/defaults.py:68	free_fills: -86_400	-86400	free fills, year 1	model/calculator.py on example inputs	fixed-input	no
 model/defaults.py:69	trade_spend: -59_904	-59904	trade spend, year 1	model/calculator.py on example inputs	fixed-input	no
@@ -25,9 +24,7 @@ model/defaults.py:72	ops_overhead: -38_784	-38784	ops overhead, year 1	model/cal
 model/defaults.py:73	cash_collection_lag: -34_112	-34112	cash collection lag, year 1	model/calculator.py on example inputs	fixed-input	no
 model/defaults.py:74	broker_commission: -24_960	-24960	broker commission, year 1	model/calculator.py on example inputs	fixed-input	no
 model/defaults.py:75	cogs: -224_640	-224640	COGS, year 1	model/calculator.py on example inputs	fixed-input	no
-model/defaults.py:76	net_cash_impact_year1: -36_320	-36320	net cash impact, year 1	model/calculator.py on example inputs	fixed-input	yes
 model/defaults.py:8	trade_spend_rate: 0.12	12	Walmart trade spend rate	constant RETAILER_DEFAULTS.walmart	assumption	no
-model/defaults.py:80	peak_cash_trough: -156_352	-156352	peak cash trough, month 1	model/calculator.py on example inputs	fixed-input	yes
 model/defaults.py:86	outstanding_receivable_month12: 34_112	34112	net invoice uncollected at year end	model/calculator.py on example inputs	fixed-input	no
 model/defaults.py:87	year1_pl_ex_timing: -2_208	-2208	year-1 P&L excluding receivable timing	model/calculator.py on example inputs	fixed-input	no
 model/defaults.py:9	chargeback_rate_learning: 0.12	12	Walmart chargeback rate months 1-3 (back-solved from Cinderhaven $14,976)	constant RETAILER_DEFAULTS.walmart	assumption	no
@@ -36,16 +33,12 @@ static/app.js:18	skus: '4'	4	example input: SKUs launched	constant EXAMPLE_INPUT
 static/app.js:19	unit_price_wholesale: '1.00'	1.00	example input: wholesale price per unit	constant EXAMPLE_INPUTS	assumption	no
 static/app.js:20	cogs_per_unit: '0.45'	0.45	example input: COGS per unit	constant EXAMPLE_INPUTS	assumption	no
 static/app.js:21	velocity: '2.0'	2.0	example input: units/SKU/door/week	constant EXAMPLE_INPUTS	assumption	no
-static/app.js:22	broker_projection: '499200'	499200	example input: broker year-1 projection	constant EXAMPLE_INPUTS	assumption	yes
+static/app.js:22	broker_projection: '499200'	499200	example input: broker year-1 projection [not a keyable figure: form example input (broker projection); the model output it matches is the gross_revenue key]	constant EXAMPLE_INPUTS	assumption	no
 static/app.js:32	12% trade spend	12	Walmart trade spend rate (retailer context callout)	model/defaults.py:8	assumption	no
-static/index.html:139	"value=""499200"""	499200	broker projection input default	constant (form default)	assumption	yes
+static/index.html:139	"value=""499200"""	499200	broker projection input default [not a keyable figure: input default value for the broker projection field]	constant (form default)	assumption	no
 static/index.html:217	$499K	499200	gross revenue year 1	model/defaults.py:66 CINDERHAVEN_VALIDATED.gross_revenue_year1	fixed-input	no
-static/index.html:220	$499,200	499200	gross revenue year 1 (Walmart launch, 4 SKUs x 1,200 doors)	model/defaults.py:66 CINDERHAVEN_VALIDATED.gross_revenue_year1	fixed-input	yes
 static/index.html:220	1,200 doors	1200	Walmart doors in launch (example input)	static/app.js:17 EXAMPLE_INPUTS.doors	assumption	no
 static/index.html:222	$156,352	156352	working capital needed = magnitude of peak cash trough, month 1	model/defaults.py:80 CINDERHAVEN_VALIDATED.peak_cash_trough	assumption	no
-static/index.html:230	$499,200	499200	gross revenue year 1 (Walmart launch, 4 SKUs x 1,200 doors)	model/defaults.py:66 CINDERHAVEN_VALIDATED.gross_revenue_year1	fixed-input	yes
-static/index.html:236	−$156,352	-156352	peak cash trough, month 1	model/defaults.py:80 CINDERHAVEN_VALIDATED.peak_cash_trough	assumption	yes
-static/index.html:252	$499,200	499200	gross revenue year 1 (Walmart launch, 4 SKUs x 1,200 doors)	model/defaults.py:66 CINDERHAVEN_VALIDATED.gross_revenue_year1	fixed-input	yes
 static/index.html:256	−$48,000	-48000	upfront new-store allowances, year 1	model/defaults.py:67 CINDERHAVEN_VALIDATED.upfront_allowances	fixed-input	no
 static/index.html:260	−$86,400	-86400	free fills, year 1	model/defaults.py:68 CINDERHAVEN_VALIDATED.free_fills	fixed-input	no
 static/index.html:263	12%	12	Walmart trade spend rate	model/defaults.py:8 RETAILER_DEFAULTS.walmart.trade_spend_rate	assumption	no
@@ -59,8 +52,6 @@ static/index.html:280	−$224,640	-224640	COGS, year 1	model/defaults.py:75 CIND
 static/index.html:283	$3,232	3232	ops overhead per month	model/defaults.py:15 RETAILER_DEFAULTS.walmart.ops_overhead_monthly	assumption	no
 static/index.html:284	−$38,784	-38784	ops overhead, year 1	model/defaults.py:72 CINDERHAVEN_VALIDATED.ops_overhead	fixed-input	no
 static/index.html:288	−$34,112	-34112	cash collection lag (Net-30), year 1	model/defaults.py:73 CINDERHAVEN_VALIDATED.cash_collection_lag	fixed-input	no
-static/index.html:292	−$36,320	-36320	net cash impact, year 1	model/defaults.py:76 CINDERHAVEN_VALIDATED.net_cash_impact_year1	fixed-input	yes
-static/index.html:296	−$156,352	-156352	peak cash trough, month 1	model/defaults.py:80 CINDERHAVEN_VALIDATED.peak_cash_trough	assumption	yes
 static/index.html:301	$25M	25000000	company revenue scale	prose only	prose-only	no
 static/index.html:302	4 SKUs	4	SKUs in launch (example input)	static/app.js:18 EXAMPLE_INPUTS.skus	assumption	no
 static/index.html:302	1,200 doors	1200	Walmart doors in launch (example input)	static/app.js:17 EXAMPLE_INPUTS.doors	assumption	no
@@ -68,22 +59,13 @@ static/index.html:302	$1.00	1.00	wholesale price per unit (example input)	static
 static/index.html:302	2 units/SKU/door/week	2	velocity units/SKU/door/week (example input)	static/app.js:21 EXAMPLE_INPUTS.velocity	assumption	no
 static/index.html:308	$41,600	41600	month-1 invoice (4 x 1200 x 2 x 52/12 x $1.00)	model/calculator.py on example inputs	fixed-input	no
 static/index.html:311	$156,352	156352	working capital needed = magnitude of peak cash trough, month 1	model/defaults.py:80 CINDERHAVEN_VALIDATED.peak_cash_trough	assumption	no
-static/index.html:314	−$36,320	-36320	net cash impact, year 1	model/defaults.py:76 CINDERHAVEN_VALIDATED.net_cash_impact_year1	fixed-input	yes
 static/index.html:315	94%	93.92	share of year-1 ending position that is the uncollected month-12 receivable (34112/36320)	model/defaults.py:86,76	assumption	no
 static/index.html:317	−$2,208	-2208	year-1 P&L excluding receivable timing	model/defaults.py:87 CINDERHAVEN_VALIDATED.year1_pl_ex_timing	assumption	no
-static/index.html:55	$499,200	499200	gross revenue year 1 (Walmart launch, 4 SKUs x 1,200 doors)	model/defaults.py:66 CINDERHAVEN_VALIDATED.gross_revenue_year1	fixed-input	yes
-static/index.html:61	−$156,352	-156352	peak cash trough, month 1	model/defaults.py:80 CINDERHAVEN_VALIDATED.peak_cash_trough	assumption	yes
 static/index.html:66	$156,352	156352	working capital needed = magnitude of peak cash trough, month 1	model/defaults.py:80 CINDERHAVEN_VALIDATED.peak_cash_trough	assumption	no
-static/index.html:68	$499,200	499200	gross revenue year 1 (Walmart launch, 4 SKUs x 1,200 doors)	model/defaults.py:66 CINDERHAVEN_VALIDATED.gross_revenue_year1	fixed-input	yes
 static/index.html:99	"value=""1200"""	1200	doors input default	constant (form default)	assumption	no
-test_golden.py:19	499200.0	499200	gross revenue year 1 (golden)	model/calculator.py on example inputs	fixed-input	yes
 test_golden.py:20	-103584.0	-103584	total deductions year 1 (golden)	model/calculator.py on example inputs	fixed-input	no
 test_golden.py:21	395616.0	395616	net revenue year 1 (golden)	model/calculator.py on example inputs	fixed-input	no
 test_golden.py:22	-134400.0	-134400	upfront investment (allowances + free fills) (golden)	model/calculator.py on example inputs	fixed-input	no
 test_golden.py:23	-224640.0	-224640	COGS year 1 (golden)	model/calculator.py on example inputs	fixed-input	no
 test_golden.py:24	-38784.0	-38784	ops overhead year 1 (golden)	model/calculator.py on example inputs	fixed-input	no
 test_golden.py:25	-34112.0	-34112	uncollected at year end (golden)	model/calculator.py on example inputs	fixed-input	no
-test_golden.py:26	-36320.0	-36320	net cash impact year 1 (golden)	model/calculator.py on example inputs	fixed-input	yes
-test_golden.py:33	-156352.0	-156352	peak cash trough (golden)	model/calculator.py on example inputs	fixed-input	yes
-tests/test_calculator.py:28	499_200	499200	gross revenue year 1 (asserted within 1%)	model/defaults.py CINDERHAVEN_VALIDATED	fixed-input	yes
-tests/test_calculator.py:71	-$36,320	-36320	net cash impact year 1 at 2.0 velocity (docstring)	model/defaults.py:76	fixed-input	yes
