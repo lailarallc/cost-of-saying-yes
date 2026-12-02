@@ -513,3 +513,22 @@ hardcodes Cinderhaven line items in HTML while the Live Model renders them from
 `compute_line_items` — those can drift, and nothing guards it.
 
 ---
+
+---
+
+## 2026-12-01: Trough breakdown, verdict line, dash sweep
+
+**Did:** Itemized the trough under the verdict figure (model-computed
+`trough_breakdown`), rewrote the verdict line to agree with the case study's
+-$2,208 ex-timing figure, added "fictional company" to the footnote, removed em
+and en dashes from rendered copy. 126 tests pass. Deployed (7c7e6c3) and verified
+live with a cache-busted fetch and a render at 1440px and 375px.
+
+**Open:** Owner ruling pending on the $1.00 default wholesale price. Canon implies
+about $3.83 a unit (CY2025 B2B revenue / units). Any change moves three canon
+registry rows and every quote of them; see the session report.
+
+**Flagged, not fixed:** one inline `<script>` on the page is blocked by the CSP
+`script-src 'self'` (pre-existing at d43cfa5). Excel labels and API error details
+still contain em dashes.
+

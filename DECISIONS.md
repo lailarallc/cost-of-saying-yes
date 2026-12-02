@@ -228,6 +228,27 @@ Each entry:
   table, the dropdown or the Excel workbook. Edit the label in the platform's JSON
   and re-vendor, not in this repo.
 
+### 2026-12-01: The trough is itemized from the model, and the page carries no em or en dashes
+- **Why:** Owner request (2026-12-01). The verdict card gave the peak financing
+  need with nothing behind it, and the verdict line said the launch "does not turn
+  cash-positive within Year 1" while the case study says Year 1 nets to about
+  -$2,208 once the uncollected Month-12 invoice is backed out.
+- **Scope:** `calculate_scenario` returns `trough_breakdown` (allowances, slotting,
+  free fills, COGS and overhead through the trough month, less cash collected),
+  tested to sum to `trough_value` for every retailer, scenario and a velocity
+  spread. The card shows non-zero rows. The verdict line splits the Month-12
+  balance into the uncollected part and the net excluding it. Footnote says
+  "fictional company" and "synthetic dataset". Rendered copy (HTML and user-facing
+  JS strings) has no em or en dashes; code comments were left alone.
+- **Calls made without asking (for review):** the breakdown generalizes past Month
+  1 (multi-month COGS/overhead plus a "Cash collected" row) because other inputs
+  put the trough at Month 12; the dash sweep covered the whole rendered page, not
+  only the edited lines, because the owner stated the rule for the page; the empty
+  compare-table break-even cell reads "Not in Year 1".
+- **Do not:** Hard-code the breakdown figures in HTML. Do not change the $1.00
+  default wholesale price without the owner's ruling: it moves $499,200, -$36,320
+  and -$156,352, which are canon registry rows quoted across the fleet.
+
 ---
 
 ## Reversed / Superseded
