@@ -541,3 +541,11 @@ still contain em dashes.
 **Figures as printed:** $637,312 gross; -$1,584 Year 1 net cash; -$91,979 peak trough, Month 1. Counting the Month-12 receivable, Year 1 earns $41,966. Breakeven velocity 2.04.
 
 **Open:** the tool video still shows the old tool (re-record; in the owner's tracker). Ops overhead stays $3,232/month at 400 doors (no ruling moved it).
+
+---
+
+## 2026-12-02: Retired launch figures vendored
+
+**Did:** Re-vendored the platform canon (55 retired tokens). The 2026-05-26 plan keeps its old launch figures as dated history, allowed token by token in the new `.canonical-allowlist`. Drift gate clean, 126 tests pass. No visible change.
+
+**Correction:** the inline `<script>` the CSP blocks (noted in an earlier entry) is injected by Cloudflare. It is not in this repo.
