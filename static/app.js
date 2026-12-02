@@ -14,12 +14,12 @@ let calcSeq = 0;                    // monotonic id — drops stale /api/calcula
 // never an empty form. "Reset to example" restores it.
 const EXAMPLE_INPUTS = {
   retailer: 'walmart',
-  doors: '1200',
+  doors: '400',
   skus: '4',
-  unit_price_wholesale: '1.00',
-  cogs_per_unit: '0.45',
+  unit_price_wholesale: '3.83',
+  cogs_per_unit: '2.20',
   velocity: '2.0',
-  broker_projection: '499200',
+  broker_projection: '637312',
 };
 
 const LIVE_INPUT_IDS = [
@@ -154,8 +154,8 @@ function buildVerdictLine(d) {
       const cum = d.cumulative_cash_position;
       const lastMonthDelta = cum[cum.length - 1] - cum[cum.length - 2];
       s += ` The running balance is still <strong>${formatTableCurrency(net)}</strong> at ` +
-           `Month 12, but ${formatTableCurrency(uncollected)} of that is invoiced and not ` +
-           `yet collected. Excluding it, Year 1 nets to ${formatTableCurrency(net + uncollected)}`;
+           `Month 12, with ${formatTableCurrency(uncollected)} invoiced and not yet ` +
+           `collected. Counting that receivable, Year 1 nets to ${formatTableCurrency(net + uncollected)}`;
       s += lastMonthDelta > 0
         ? `, and in steady state the account adds cash every month.`
         : `, and the account is still losing cash each month at Month 12.`;
@@ -285,10 +285,24 @@ function renderLineItems(scenario) {
   html += '<th>Line Item</th><th class="cs-table-amount">Amount</th>';
   html += '</tr></thead><tbody>';
 
-  items.forEach(item => {
+  // Whole-dollar rows must add up to the whole-dollar net as printed. Round each
+  // row, then move the leftover dollars to the rows that rounding moved furthest
+  // (largest-remainder), so the table foots without changing the net.
+  const shown = items.map(item => Math.round(item.amount));
+  let gap = Math.round(net) - shown.reduce((a, v) => a + v, 0);
+  const order = items
+    .map((item, i) => ({ i, err: item.amount - shown[i] }))
+    .sort((x, y) => (gap > 0 ? y.err - x.err : x.err - y.err));
+  for (let k = 0; gap !== 0 && k < order.length; k++) {
+    const step = gap > 0 ? 1 : -1;
+    shown[order[k].i] += step;
+    gap -= step;
+  }
+
+  items.forEach((item, i) => {
     const cls = item.amount < 0 ? 'cs-negative' : 'cs-positive';
     html += '<tr><td>' + escapeHtml(item.label) + '</td>';
-    html += '<td class="cs-table-amount ' + cls + '">' + formatTableCurrency(item.amount) + '</td></tr>';
+    html += '<td class="cs-table-amount ' + cls + '">' + formatTableCurrency(shown[i]) + '</td></tr>';
   });
 
   const netCls = net < 0 ? 'cs-negative' : 'cs-positive';

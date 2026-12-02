@@ -249,6 +249,27 @@ Each entry:
   default wholesale price without the owner's ruling: it moves $499,200, -$36,320
   and -$156,352, which are canon registry rows quoted across the fleet.
 
+### 2026-12-01: Default launch example moves to the canon price
+
+- **Decision (owner ruling, 2026-12-01):** the Cinderhaven example is 4 SKUs x 400
+  doors at 2.0 units/SKU/door/week, wholesale $3.83 (CY2025 B2B revenue / units),
+  COGS $2.20. The margin prints as it computes, 42.6%. Free fills stay one case per
+  SKU per door; the national mass retailer's `units_per_case` goes from 40 to 12.
+- **Why:** 1,200 doors was nearly twice the brand's 640-door footprint, and $1.00
+  was not the canon price. The 40-unit case had been back-solved to hit $86,400.
+- **Result:** gross $637,312, net cash -$1,584 (model -$1,583.89), trough -$91,979
+  (model -$91,978.67), Month 1. Counting the $43,550 Month-12 receivable, Year 1
+  earns $41,966. Breakeven velocity 2.04. The case study now says that.
+- **Calls made without asking (for review):** canon holds no case pack for these
+  SKUs, so 12 is labelled on the page as an assumption. Ops overhead stays
+  $3,232/month at 400 doors (no ruling moved it). The verdict line now reads
+  "with $X invoiced and not yet collected" because "of that" was false once the
+  receivable exceeded the balance. The live line-item table rounds rows by largest
+  remainder so whole-dollar rows foot to the whole-dollar net (optimistic and
+  pessimistic missed by $1 otherwise). The API footing test allows half a cent per
+  row, the cent rounding it actually carries.
+- **Superseded:** the 2026-12-01 "Do not change the $1.00 default" line above.
+
 ---
 
 ## Reversed / Superseded

@@ -18,12 +18,12 @@ client = TestClient(app)
 
 VALID_PAYLOAD = {
     "retailer": "walmart",
-    "doors": 1200,
+    "doors": 400,
     "skus": 4,
-    "unit_price_wholesale": 1.00,
-    "cogs_per_unit": 0.45,
+    "unit_price_wholesale": 3.83,
+    "cogs_per_unit": 2.20,
     "velocity_units_per_door_per_week": 2.0,
-    "broker_projection_year1": 499_200,
+    "broker_projection_year1": 637_312,
 }
 
 
@@ -45,10 +45,10 @@ class TestCalculateEndpoint:
 
     def test_breakeven_velocity_pinned(self):
         """Top-level breakeven_velocity must match the model — pins the sensitivity
-        copy against drift. Cinderhaven needs 2.54 units/door/week to break even."""
+        copy against drift. Cinderhaven needs 2.04 units/door/week to break even."""
         response = client.post("/api/calculate", json=VALID_PAYLOAD)
         assert response.status_code == 200
-        assert response.json()["breakeven_velocity"] == 2.54
+        assert response.json()["breakeven_velocity"] == 2.04
 
     def test_each_scenario_has_12_month_cumulative(self):
         """Every scenario's cumulative_cash_position must be a 12-element list."""
@@ -76,7 +76,8 @@ class TestCalculateEndpoint:
             items = data[scenario]["line_items"]
             total = round(sum(i["amount"] for i in items), 2)
             net = data[scenario]["summary"]["net_cash_impact_year1"]
-            assert abs(total - net) < 0.01, (
+            # each row is rounded to the cent, so the sum may differ by half a cent per row
+            assert abs(total - net) <= 0.005 * len(items) + 1e-9, (
                 f"{scenario}: line items sum to {total}, net cash is {net}"
             )
 
@@ -118,7 +119,7 @@ class TestCalculateValidation:
         """COGS >= wholesale price must be rejected."""
         response = client.post(
             "/api/calculate",
-            json={**VALID_PAYLOAD, "cogs_per_unit": 1.50},
+            json={**VALID_PAYLOAD, "cogs_per_unit": 4.50},
         )
         assert response.status_code == 422
 
@@ -170,15 +171,15 @@ class TestDownloadExcelEndpoint:
         import openpyxl
 
         # Summary B2 = realistic gross revenue year 1.
-        # doors=600 must produce half the revenue of doors=1200.
-        response_600  = client.post("/api/download/excel", json={**VALID_PAYLOAD, "doors": 600})
-        response_1200 = client.post("/api/download/excel", json=VALID_PAYLOAD)
-        assert response_600.status_code == 200
-        assert response_1200.status_code == 200
+        # doors=200 must produce half the revenue of doors=400.
+        response_200 = client.post("/api/download/excel", json={**VALID_PAYLOAD, "doors": 200})
+        response_400 = client.post("/api/download/excel", json=VALID_PAYLOAD)
+        assert response_200.status_code == 200
+        assert response_400.status_code == 200
 
-        revenue_600  = openpyxl.load_workbook(io.BytesIO(response_600.content))["Summary"]["B2"].value
-        revenue_1200 = openpyxl.load_workbook(io.BytesIO(response_1200.content))["Summary"]["B2"].value
-        assert revenue_600 < revenue_1200
+        revenue_200 = openpyxl.load_workbook(io.BytesIO(response_200.content))["Summary"]["B2"].value
+        revenue_400 = openpyxl.load_workbook(io.BytesIO(response_400.content))["Summary"]["B2"].value
+        assert revenue_200 < revenue_400
 
 
 # ---------------------------------------------------------------------------
@@ -217,7 +218,7 @@ class TestCompareEndpoint:
         assert response.status_code == 422
 
     def test_cogs_greater_than_price_returns_422(self):
-        response = client.post("/api/compare", json={**COMPARE_PAYLOAD, "cogs_per_unit": 1.50})
+        response = client.post("/api/compare", json={**COMPARE_PAYLOAD, "cogs_per_unit": 4.50})
         assert response.status_code == 422
 
     def test_non_numeric_velocity_returns_422(self):

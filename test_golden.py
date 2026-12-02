@@ -16,29 +16,29 @@ class TestDemoGolden:
     def test_realistic_summary_is_locked(self):
         r = calculate_scenario(**CINDERHAVEN_INPUTS, scenario="realistic")
         assert r.summary == {
-            "gross_revenue_year1": 499200.0,
-            "total_deductions_year1": -103584.0,
-            "net_revenue_year1": 395616.0,
-            "upfront_investment": -134400.0,
-            "cogs_year1": -224640.0,
+            "gross_revenue_year1": 637312.0,
+            "total_deductions_year1": -132242.24,
+            "net_revenue_year1": 505069.76,
+            "upfront_investment": -58240.0,
+            "cogs_year1": -366080.0,
             "ops_overhead_year1": -38784.0,
-            "uncollected_at_year_end": -34112.0,
-            "net_cash_impact_year1": -36320.0,
+            "uncollected_at_year_end": -43549.65,
+            "net_cash_impact_year1": -1583.89,
             "break_even_month": None,
-            "broker_projection_year1": 499200,
+            "broker_projection_year1": 637312,
         }
 
     def test_trough_is_locked(self):
         r = calculate_scenario(**CINDERHAVEN_INPUTS, scenario="realistic")
-        assert r.trough_value == -156352.0
+        assert r.trough_value == -91978.67
         assert r.trough_month == 1
 
     def test_breakeven_velocity_is_locked(self):
         be = calculate_breakeven_velocity(
-            retailer="walmart", doors=1200, skus=4, unit_price_wholesale=1.00,
-            cogs_per_unit=0.45, broker_projection_year1=499_200, scenario="realistic",
+            retailer="walmart", doors=400, skus=4, unit_price_wholesale=3.83,
+            cogs_per_unit=2.20, broker_projection_year1=637_312, scenario="realistic",
         )
-        assert be == 2.54
+        assert be == 2.04
 
 
 class TestVelocityLabelRegression:

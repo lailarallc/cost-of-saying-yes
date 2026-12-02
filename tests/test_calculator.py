@@ -25,17 +25,17 @@ class TestCinderhavenRealistic:
 
     def test_gross_revenue_within_1_percent(self):
         result = calculate_scenario(**CINDERHAVEN_INPUTS, scenario="realistic")
-        assert abs(result.summary["gross_revenue_year1"] - 499_200) / 499_200 < 0.01
+        assert abs(result.summary["gross_revenue_year1"] - 637_312) / 637_312 < 0.01
 
     def test_net_cash_impact_is_negative(self):
-        """The whole point: year 1 is a cash loss, not a gain."""
+        """Year 1 ends cash-negative inside the 12-month window."""
         result = calculate_scenario(**CINDERHAVEN_INPUTS, scenario="realistic")
         assert result.summary["net_cash_impact_year1"] < 0
 
     def test_trough_is_deep_negative(self):
         """Trough should be deeply negative — this is the cash trough."""
         result = calculate_scenario(**CINDERHAVEN_INPUTS, scenario="realistic")
-        assert result.trough_value < -100_000
+        assert result.trough_value < -50_000
 
     def test_months_array_is_1_through_12(self):
         result = calculate_scenario(**CINDERHAVEN_INPUTS, scenario="realistic")
@@ -68,12 +68,12 @@ class TestBreakevenVelocity:
     def test_cinderhaven_breakeven_velocity_pinned(self):
         """Regression pin — keeps the frontend sensitivity copy from drifting.
 
-        At the current 2.0 velocity Cinderhaven nets -$36,320; it needs 2.54
-        units/door/week to reach Year-1 breakeven (2.53 still nets -$51, which is
-        why the solver rounds the crossover UP to the nearest cent).
+        At the current 2.0 velocity Cinderhaven nets -$1,584; it needs 2.04
+        units/door/week to reach Year-1 breakeven (the solver rounds the crossover
+        UP to the nearest cent so the reported figure itself nets >= 0).
         """
         be = calculate_breakeven_velocity(**self._INPUTS, scenario="realistic")
-        assert be == 2.54
+        assert be == 2.04
 
     def test_reported_breakeven_actually_breaks_even(self):
         """The reported velocity must itself net >= 0 — a breakeven that still loses
@@ -304,9 +304,9 @@ class TestCinderhavenValidatedRegression:
         assert result.trough_value == min(result.cumulative_cash_position)
 
     def test_year1_ending_position_is_mostly_reversing_receivable(self):
-        """The -$36,320 year-1 ending position is ~94% timing: the Month-12 net
-        invoice is collected in Month 13, outside the window. Backing it out, Year 1
-        nets to roughly breakeven (-$2,208). Computed from the model, not asserted."""
+        """The -$1,584 year-1 ending position is timing: the Month-12 net invoice
+        ($43,550) is collected in Month 13, outside the window. Counting it, Year 1
+        earns $41,966. Computed from the model, not asserted."""
         from model.defaults import CINDERHAVEN_VALIDATED
         result = calculate_scenario(**CINDERHAVEN_INPUTS, scenario="realistic")
         net = result.summary["net_cash_impact_year1"]
@@ -315,8 +315,8 @@ class TestCinderhavenValidatedRegression:
         outstanding = round(result.gross_revenue[11] - result.deductions[11], 2)
         assert outstanding == CINDERHAVEN_VALIDATED["outstanding_receivable_month12"]
         assert round(net + outstanding, 2) == CINDERHAVEN_VALIDATED["year1_pl_ex_timing"]
-        # the reversing receivable is ~94% of the headline year-1 figure
-        assert 0.90 < outstanding / abs(net) < 0.98
+        # the receivable outweighs the year-end shortfall: Year 1 is profitable
+        assert net < 0 < net + outstanding
 
     def test_account_is_cash_positive_in_steady_state(self):
         """Once collections catch up (months 5-12), each month adds cash — the
@@ -327,14 +327,14 @@ class TestCinderhavenValidatedRegression:
         assert all(d > 0 for d in monthly_deltas)
 
     def test_trough_breakdown_matches_month_one(self):
-        """The verdict card itemizes the Month-1 trough: allowances $48,000, free
-        fills $86,400, one month of COGS $18,720, one month of overhead $3,232."""
+        """The verdict card itemizes the Month-1 trough: allowances $16,000, free
+        fills $42,240, one month of COGS $30,507, one month of overhead $3,232."""
         result = calculate_scenario(**CINDERHAVEN_INPUTS, scenario="realistic")
         assert result.trough_breakdown == {
-            "upfront_allowances": -48000.0,
+            "upfront_allowances": -16000.0,
             "slotting": 0.0,
-            "free_fills": -86400.0,
-            "cogs": -18720.0,
+            "free_fills": -42240.0,
+            "cogs": -30506.67,
             "ops_overhead": -3232.0,
             "cash_collected": 0.0,
         }

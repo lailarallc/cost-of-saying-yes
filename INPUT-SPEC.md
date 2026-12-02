@@ -26,12 +26,12 @@ engagement:
 as_of_date: "2026-07-31"
 deal:
   retailer: walmart
-  doors: 1200
+  doors: 400
   skus: 4
-  unit_price_wholesale: 1.00
-  cogs_per_unit: 0.45
+  unit_price_wholesale: 3.83
+  cogs_per_unit: 2.20
   velocity_units_per_sku_per_door_per_week: 2.0
-  broker_projection_year1: 499200
+  broker_projection_year1: 637312
 ```
 
 ## Run
