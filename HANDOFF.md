@@ -532,3 +532,12 @@ registry rows and every quote of them; see the session report.
 `script-src 'self'` (pre-existing at d43cfa5). Excel labels and API error details
 still contain em dashes.
 
+---
+
+## 2026-12-01: Default example moves to the canon price (signed)
+
+**Did:** Owner ruling: $3.83 wholesale, $2.20 COGS (42.6% margin as computed), 400 doors, 2.0 units/SKU/door/week, free fills one 12-unit case per SKU per door (labelled on the page as an assumption; canon has no case pack). Defaults, golden tests, case study and verdict rewritten. Owner signed the canon rows (platform PR #6, e374ae4). Live at 1dda4e6; app.js cache bumped to v=19.
+
+**Figures as printed:** $637,312 gross; -$1,584 Year 1 net cash; -$91,979 peak trough, Month 1. Counting the Month-12 receivable, Year 1 earns $41,966. Breakeven velocity 2.04.
+
+**Open:** the tool video still shows the old tool (re-record; in the owner's tracker). Ops overhead stays $3,232/month at 400 doors (no ruling moved it).
