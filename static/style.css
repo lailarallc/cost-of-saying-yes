@@ -276,6 +276,32 @@ h2 {
   color: #9a9a9a;
 }
 
+.trough-breakdown {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 16px;
+  max-width: 300px;
+  margin: 10px 0 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: #9a9a9a;
+  font-variant-numeric: tabular-nums;
+}
+
+.trough-breakdown dt,
+.trough-breakdown dd { margin: 0; }
+
+.trough-breakdown dd { text-align: right; }
+
+.trough-breakdown .tb-total {
+  color: #fff;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 4px;
+  margin-top: 2px;
+}
+
+.trough-breakdown:empty { display: none; }
+
 .verdict-line {
   font-size: 17px;
   line-height: 1.6;

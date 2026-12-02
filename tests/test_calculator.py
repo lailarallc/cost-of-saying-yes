@@ -326,6 +326,34 @@ class TestCinderhavenValidatedRegression:
         monthly_deltas = [cum[m] - cum[m - 1] for m in range(5, 12)]
         assert all(d > 0 for d in monthly_deltas)
 
+    def test_trough_breakdown_matches_month_one(self):
+        """The verdict card itemizes the Month-1 trough: allowances $48,000, free
+        fills $86,400, one month of COGS $18,720, one month of overhead $3,232."""
+        result = calculate_scenario(**CINDERHAVEN_INPUTS, scenario="realistic")
+        assert result.trough_breakdown == {
+            "upfront_allowances": -48000.0,
+            "slotting": 0.0,
+            "free_fills": -86400.0,
+            "cogs": -18720.0,
+            "ops_overhead": -3232.0,
+            "cash_collected": 0.0,
+        }
+        assert round(sum(result.trough_breakdown.values()), 2) == result.trough_value
+
+
+class TestTroughBreakdownReconciles:
+    """The breakdown rows must sum to the trough for every retailer and scenario,
+    including troughs after Month 1 where cash has started to arrive."""
+
+    @pytest.mark.parametrize("retailer", list(RETAILER_DEFAULTS))
+    @pytest.mark.parametrize("scenario", list(SCENARIO_MULTIPLIERS))
+    @pytest.mark.parametrize("velocity", [0.3, 2.0, 6.0])
+    def test_rows_sum_to_trough(self, retailer, scenario, velocity):
+        inputs = dict(CINDERHAVEN_INPUTS, retailer=retailer,
+                      velocity_units_per_door_per_week=velocity)
+        r = calculate_scenario(**inputs, scenario=scenario)
+        assert abs(sum(r.trough_breakdown.values()) - r.trough_value) < 0.05
+
 
 # ---------------------------------------------------------------------------
 # Pydantic input validation

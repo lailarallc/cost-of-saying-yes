@@ -142,15 +142,66 @@ function buildVerdictLine(d) {
   }
 
   let s = `You'd need <strong>${formatTableCurrency(Math.abs(trough))}</strong> in working ` +
-          `capital to fund this launch — deepest in Month ${d.trough_month}, before the ` +
+          `capital to fund this launch, deepest in Month ${d.trough_month}, before the ` +
           `payment terms catch up.`;
-  s += d.break_even_month
-    ? ` It turns cash-positive by Month ${d.break_even_month}.`
-    : ` It does not turn cash-positive within Year 1.`;
+  if (d.break_even_month) {
+    s += ` It turns cash-positive by Month ${d.break_even_month}.`;
+  } else {
+    // The Month-12 balance mixes a real shortfall with receivables that simply
+    // land after the window. Separate them so the line agrees with the model.
+    const uncollected = Math.abs(d.summary.uncollected_at_year_end);
+    if (uncollected > 0) {
+      const cum = d.cumulative_cash_position;
+      const lastMonthDelta = cum[cum.length - 1] - cum[cum.length - 2];
+      s += ` The running balance is still <strong>${formatTableCurrency(net)}</strong> at ` +
+           `Month 12, but ${formatTableCurrency(uncollected)} of that is invoiced and not ` +
+           `yet collected. Excluding it, Year 1 nets to ${formatTableCurrency(net + uncollected)}`;
+      s += lastMonthDelta > 0
+        ? `, and in steady state the account adds cash every month.`
+        : `, and the account is still losing cash each month at Month 12.`;
+    } else {
+      s += ` It does not turn cash-positive within Year 1.`;
+    }
+  }
   if (brokerProvided) {
-    s += ` The ${formatTableCurrency(broker)} projection never shows it.`;
+    s += ` The ${formatTableCurrency(broker)} projection never shows the trough.`;
   }
   return s;
+}
+
+// What the trough is made of, itemized under the trough figure. Rows come from
+// the model's trough_breakdown (costs negative, collections positive) and sum to
+// trough_value; zero rows are omitted.
+function renderTroughBreakdown(d) {
+  const el = document.getElementById('trough-breakdown');
+  if (!el) return;
+  el.replaceChildren();
+  if (d.trough_value >= 0 || !d.trough_breakdown) return;
+
+  const m = d.trough_month;
+  const span = m === 1 ? 'one month' : `${m} months`;
+  const b = d.trough_breakdown;
+  const rows = [
+    ['Upfront allowances', b.upfront_allowances],
+    ['Slotting fees', b.slotting],
+    ['Free fills', b.free_fills],
+    [`COGS, ${span}`, b.cogs],
+    [`Overhead, ${span}`, b.ops_overhead],
+    [`Cash collected by Month ${m}`, b.cash_collected],
+  ].filter(([, v]) => Math.round(v) !== 0);
+  rows.push(['Total', d.trough_value]);
+
+  rows.forEach(([label, value], i) => {
+    const dt = document.createElement('dt');
+    const dd = document.createElement('dd');
+    dt.textContent = label;
+    dd.textContent = formatTableCurrency(value);
+    if (i === rows.length - 1) {
+      dt.className = 'tb-total';
+      dd.className = 'tb-total';
+    }
+    el.append(dt, dd);
+  });
 }
 
 function updateVerdict(scenario) {
@@ -179,9 +230,10 @@ function updateVerdict(scenario) {
   troughValueEl.textContent = formatTableCurrency(trough);
   troughValueEl.classList.toggle('verdict-value--red', trough < 0);
   troughSubEl.textContent = trough < 0
-    ? `Working capital at the trough — Month ${d.trough_month}`
+    ? `Working capital at the trough, Month ${d.trough_month}`
     : 'No working-capital gap in Year 1';
 
+  renderTroughBreakdown(d);
   lineEl.innerHTML = buildVerdictLine(d);
 }
 

@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://lailarallc.com/og/s/launch-cost.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f2e7a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23ffffff' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/style.css?v=4">
+  <link rel="stylesheet" href="/style.css?v=5">
 </head>
 <body>
 <div class="container">
@@ -59,13 +59,16 @@
         <div class="verdict-col">
           <div class="verdict-label">Peak Financing Need</div>
           <div class="verdict-value verdict-value--red" id="verdict-trough-value">−$156,352</div>
-          <div class="verdict-sub" id="verdict-trough-sub">Working capital at the trough — Month 1</div>
+          <div class="verdict-sub" id="verdict-trough-sub">Working capital at the trough, Month 1</div>
+          <dl class="trough-breakdown" id="trough-breakdown" aria-label="What makes up the trough"></dl>
         </div>
       </div>
       <p class="verdict-line" id="verdict-line">
-        You'd need <strong>$156,352</strong> in working capital to fund this launch — deepest in
-        Month 1, before the payment terms catch up. It does not turn cash-positive within Year 1.
-        The $499,200 projection never shows it.
+        You'd need <strong>$156,352</strong> in working capital to fund this launch, deepest in
+        Month 1, before the payment terms catch up. The running balance is still <strong>−$36,320</strong> at
+        Month 12, but $34,112 of that is invoiced and not yet collected. Excluding it, Year 1 nets
+        to −$2,208, and in steady state the account adds cash every month. The $499,200 projection
+        never shows the trough.
       </p>
       <p class="verdict-sensitivity" id="verdict-sensitivity"></p>
     </section>
@@ -298,7 +301,7 @@
         </tbody>
       </table>
       <p class="cs-footnote">
-        Source: Lailara LLC analysis using Cinderhaven Provisions, a synthetic dataset modeling a $25M specialty food brand. Cinderhaven is not a real company — it exists to demonstrate methodology without exposing client data.
+        Source: Lailara LLC analysis using Cinderhaven Provisions, a fictional company. Its figures are a synthetic dataset modeling a $25M specialty food brand, built to demonstrate methodology without exposing client data.
         4 SKUs, 1,200 doors at a national mass retailer, wholesale price $1.00, velocity 2 units/SKU/door/week.
       </p>
 
@@ -330,6 +333,6 @@
 </div>
 
 <script src="/plotly-basic.min.js"></script>
-<script src="/app.js?v=16"></script>
+<script src="/app.js?v=17"></script>
 </body>
 </html>
