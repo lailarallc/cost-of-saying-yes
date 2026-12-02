@@ -29,9 +29,9 @@ const LIVE_INPUT_IDS = [
 
 // ── Retailer context callout ───────────────────────────────────────────────
 const RETAILER_CONTEXT = {
-  walmart:        'Net-30 payment terms, 12% trade spend in months 1–3, and free fills (1 case/SKU/door) before any revenue arrives.',
+  walmart:        'Net-30 payment terms, 12% trade spend in months 1 to 3, and free fills (1 case/SKU/door) before any revenue arrives.',
   whole_foods:    'No new-store allowances, but $5,000 slotting per SKU is due at listing. Distributor A\'s 30-day terms ease the cash cycle relative to the national mass retailer.',
-  costco:         'No slotting, low 6% trade spend, 30-day terms — but $3,500/mo operational overhead and 2-unit packs change the per-door economics significantly.',
+  costco:         'No slotting, low 6% trade spend, 30-day terms, but $3,500/mo operational overhead and 2-unit packs change the per-door economics significantly.',
   regional_chain: 'Lower volume, more forgiving terms: $1,500 slotting per SKU, 8% trade spend, and under 1% steady-state deductions.',
 };
 
@@ -48,7 +48,7 @@ function setLive(state) {
   if (state === 'calc') {
     el.textContent = 'Updating…';
   } else if (state === 'offline') {
-    el.textContent = 'Couldn’t reach the server — showing last result';
+    el.textContent = 'Couldn’t reach the server. Showing last result';
     el.classList.add('stale');
   } else {
     el.textContent = 'Live · updates as you type';
@@ -137,7 +137,7 @@ function buildVerdictLine(d) {
   const broker = d.summary.broker_projection_year1;
 
   if (trough >= 0) {
-    return `This launch never runs cash-negative — no working-capital gap in Year 1. ` +
+    return `This launch never runs cash-negative: no working-capital gap in Year 1. ` +
            `Net Year 1 cash impact lands at <strong>${formatTableCurrency(net)}</strong>.`;
   }
 
@@ -268,7 +268,7 @@ function updateSensitivity() {
   }
 
   el.textContent = breakeven > current
-    ? `Needs ~${be} units/SKU/door/week to break even in Year 1 — above the current ${current.toFixed(1)} assumption.`
+    ? `Needs ~${be} units/SKU/door/week to break even in Year 1, above the current ${current.toFixed(1)} assumption.`
     : `Stays cash-positive in Year 1 down to ~${be} units/SKU/door/week.`;
 }
 
@@ -528,8 +528,8 @@ async function runCalculation({ source }) {
       setLive('offline');
     } else {
       errorEl.textContent = (err.name === 'AbortError')
-        ? 'Request timed out — the server may be starting up. Please try again.'
-        : 'Network error — is the server running?';
+        ? 'Request timed out. The server may be starting up. Please try again.'
+        : 'Network error. Is the server running?';
       setLive('live');
     }
   } finally {
@@ -613,7 +613,7 @@ function renderCompareTable(data) {
   tbody.innerHTML = '';
   data.retailers.forEach(r => {
     const tr = document.createElement('tr');
-    const breakEven = r.break_even_month !== null ? `Month ${r.break_even_month}` : '—';
+    const breakEven = r.break_even_month !== null ? `Month ${r.break_even_month}` : 'Not in Year 1';
     const troughClass = r.trough_value < 0 ? ' class="negative"' : '';
     const netClass = r.net_cash_impact_year1 < 0 ? ' class="negative"' : '';
     tr.innerHTML = `
@@ -661,8 +661,8 @@ document.getElementById('compare-btn').addEventListener('click', async () => {
 
   } catch (err) {
     errorEl.textContent = (err.name === 'AbortError')
-      ? 'Request timed out — please try again.'
-      : 'Network error — is the server running?';
+      ? 'Request timed out. Please try again.'
+      : 'Network error. Is the server running?';
   } finally {
     req.done();
     clearTimeout(coldStartId);
@@ -711,8 +711,8 @@ document.getElementById('download-btn').addEventListener('click', async () => {
 
   } catch (err) {
     errorEl.textContent = (err.name === 'AbortError')
-      ? 'Request timed out — please try again.'
-      : 'Download failed — please try again.';
+      ? 'Request timed out. Please try again.'
+      : 'Download failed. Please try again.';
   } finally {
     req.done();
     btn.disabled = false;
