@@ -13,12 +13,12 @@ as_of_date: 2026-07-31
 demo: true
 deal:
   retailer: walmart
-  doors: 1200
+  doors: 400
   skus: 4
-  unit_price_wholesale: 1.00
-  cogs_per_unit: 0.45
+  unit_price_wholesale: 3.83
+  cogs_per_unit: 2.20
   velocity_units_per_sku_per_door_per_week: 2.0
-  broker_projection_year1: 499200
+  broker_projection_year1: 637312
 """
 
 
@@ -32,8 +32,8 @@ def cfg(tmp_path):
 def test_run_matches_engine(cfg, tmp_path):
     result = client_mode.run(cfg, str(tmp_path / "out"))
     # same numbers the engine golden locks
-    assert result["net_cash_impact_realistic"] == -36320.0
-    assert result["breakeven_velocity"] == 2.54
+    assert result["net_cash_impact_realistic"] == -1583.89
+    assert result["breakeven_velocity"] == 2.04
 
 
 def test_report_is_branded_and_provenance_footed(cfg, tmp_path):

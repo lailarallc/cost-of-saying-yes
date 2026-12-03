@@ -20,6 +20,7 @@ class ScenarioResult:
     break_even_month: int | None   # 1-indexed month number, or None
     trough_month: int               # 1-indexed
     trough_value: float
+    trough_breakdown: dict          # what the trough is made of; sums to trough_value
     summary: dict
 
 
@@ -108,6 +109,18 @@ def calculate_scenario(
     trough_value = cumulative[trough_idx]
     trough_month = trough_idx + 1
 
+    # What the trough is made of: the upfront outlay plus every month of COGS and
+    # overhead through the trough month, less cash collected by then. Costs are
+    # negative, collections positive; the rows sum to trough_value (pinned by test).
+    trough_breakdown = {
+        "upfront_allowances": round(-new_store_allowance, 2),
+        "slotting": round(-slotting, 2),
+        "free_fills": round(-free_fills_cost, 2),
+        "cogs": round(-units_per_month * cogs_per_unit * trough_month, 2),
+        "ops_overhead": round(-ops_overhead * trough_month, 2),
+        "cash_collected": round(sum(cash_recv[:trough_month]), 2),
+    }
+
     # Summary
     gross_year1 = sum(gross_rev)
     total_deductions = sum(deductions_arr)
@@ -142,6 +155,7 @@ def calculate_scenario(
         break_even_month=break_even_month,
         trough_month=trough_month,
         trough_value=round(trough_value, 2),
+        trough_breakdown=trough_breakdown,
         summary=summary,
     )
 

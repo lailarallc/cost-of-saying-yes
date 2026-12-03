@@ -1,0 +1,13 @@
+# Per-repo drift-gate exceptions for cost-of-saying-yes.
+# "TOKEN @ path/glob" excepts one retired token in matching files.
+#
+# DATED HISTORY: the 2026-05-26 build plan records the launch example as it was
+# first planned. Those figures were retired 2026-12-02 (current: $637,312 gross,
+# -$1,584 net, -$91,979 trough). The plan is kept as written; only the old
+# launch figures are excepted, so any other retired figure in it still fails.
+$499,200 @ docs/plans/2026-05-26-001-feat-retailer-launch-cost-model-plan.md
+499,200 @ docs/plans/2026-05-26-001-feat-retailer-launch-cost-model-plan.md
+$499K @ docs/plans/2026-05-26-001-feat-retailer-launch-cost-model-plan.md
+-$36,320 @ docs/plans/2026-05-26-001-feat-retailer-launch-cost-model-plan.md
+-$156,352 @ docs/plans/2026-05-26-001-feat-retailer-launch-cost-model-plan.md
+$156,352 @ docs/plans/2026-05-26-001-feat-retailer-launch-cost-model-plan.md

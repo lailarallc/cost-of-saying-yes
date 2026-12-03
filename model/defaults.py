@@ -6,13 +6,13 @@ RETAILER_DEFAULTS = {
     "walmart": {
         "payment_lag_months": 1,            # NET-30 — validated by $28M specialty food operator
         "trade_spend_rate": 0.12,
-        "chargeback_rate_learning": 0.12,   # months 1-3 — back-solved from Cinderhaven: $14,976 / (3 × $41,600) = 12%
+        "chargeback_rate_learning": 0.12,   # months 1-3
         "chargeback_rate_steady": 0.01,     # months 4-12
         "new_store_allowance_per_sku_per_door": 10.00,
         "slotting_per_sku": 0.00,
-        "units_per_case": 40,  # back-solved from Cinderhaven: 4×1200×40×$0.45 = $86,400 free fills
+        "units_per_case": 12,  # ASSUMPTION: canon has no case pack for these SKUs; one case per SKU per door (owner, 2026-12-01)
         "broker_commission_rate": 0.05,
-        "ops_overhead_monthly": 3232.00,    # validated: $38,784/yr for 1,200-door Walmart account management
+        "ops_overhead_monthly": 3232.00,    # $38,784/yr account management
     },
     "whole_foods": {
         "payment_lag_months": 1,
@@ -56,33 +56,37 @@ SCENARIO_MULTIPLIERS = {
 }
 
 # Cinderhaven case-study figures. These ARE the model's own output for the
-# Cinderhaven inputs (calculate_scenario on CINDERHAVEN_INPUTS, realistic scenario) —
+# Cinderhaven inputs (calculate_scenario on CINDERHAVEN_INPUTS, realistic scenario):
 # not an external target the model is fitted to. Used for all case-study copy and displays.
 # The regression test in tests/test_calculator.py pins gross revenue, net cash impact,
 # AND the peak trough (value + month) so copy and model cannot drift apart.
-#   payment_lag_months=1 (NET-30, Walmart specialty food terms)
-#   ops_overhead_monthly=3232 ($38,784/yr for 1,200-door account management)
+# Inputs (owner ruling, 2026-12-01): 4 SKUs x 400 doors, 2.0 units/SKU/door/week,
+# wholesale $3.83 (canon: CY2025 B2B revenue / units), COGS $2.20 (42.6% margin as computed).
+# Free fills are one 12-unit case per SKU per door: an assumption, since canon has no case pack.
+#   payment_lag_months=1 (NET-30 terms)
+#   ops_overhead_monthly=3232 ($38,784/yr account management; unchanged by the door cut)
+# Line items are rounded to whole dollars as printed; the rounded rows sum to the printed total.
 CINDERHAVEN_VALIDATED = {
-    "gross_revenue_year1": 499_200,
-    "upfront_allowances": -48_000,
-    "free_fills": -86_400,
-    "trade_spend": -59_904,
-    "learning_curve_chargebacks": -14_976,
-    "ongoing_deductions": -3_744,
+    "gross_revenue_year1": 637_312,
+    "upfront_allowances": -16_000,
+    "free_fills": -42_240,
+    "trade_spend": -76_477,
+    "learning_curve_chargebacks": -19_119,
+    "ongoing_deductions": -4_780,
     "ops_overhead": -38_784,
-    "cash_collection_lag": -34_112,
-    "broker_commission": -24_960,
-    "cogs": -224_640,
-    "net_cash_impact_year1": -36_320,
+    "cash_collection_lag": -43_550,
+    "broker_commission": -31_866,
+    "cogs": -366_080,
+    "net_cash_impact_year1": -1_583.89,   # prints -$1,584
     # Peak trough is structurally Month 1: upfront costs (free fills + allowances)
     # land pre-launch and no cash arrives until Month 2, so the cumulative position
     # is deepest immediately, then climbs back each month.
-    "peak_cash_trough": -156_352,
+    "peak_cash_trough": -91_978.67,        # prints -$91,979
     "peak_cash_trough_month": 1,
-    # Working-capital timing vs P&L. The -$36,320 year-1 ending position is ~94%
-    # a reversing receivable: the Month-12 net invoice is collected in Month 13,
-    # one month outside the 12-month window. Backing it out, Year 1 nets to roughly
-    # breakeven and the account runs cash-positive in steady state. Pinned by test.
-    "outstanding_receivable_month12": 34_112,   # net invoice still uncollected at year end
-    "year1_pl_ex_timing": -2_208,               # net_cash_impact + outstanding receivable
+    # Working-capital timing vs P&L. The -$1,584 year-1 ending position sits near zero
+    # only because the Month-12 net invoice ($43,550) is collected in Month 13, one
+    # month outside the 12-month window. Counting it, Year 1 earns $41,966 and the
+    # account runs cash-positive in steady state. Pinned by test.
+    "outstanding_receivable_month12": 43_549.65,   # net invoice still uncollected at year end
+    "year1_pl_ex_timing": 41_965.76,               # net_cash_impact + outstanding receivable
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Retailer Launch Cost Model — Lailara LLC</title>
+  <title>Retailer Launch Cost Model | Lailara LLC</title>
   <meta name="description" content="First-year economics of a major retailer launch: the cash trough, the break-even month, and a CFO-grade export.">
   <meta property="og:title" content="The Cost of Saying Yes">
   <meta property="og:description" content="First-year economics of a major retailer launch: the cash trough, the break-even month, and a CFO-grade export.">
@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://lailarallc.com/og/s/launch-cost.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f2e7a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23ffffff' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/style.css?v=4">
+  <link rel="stylesheet" href="/style.css?v=5">
 </head>
 <body>
 <div class="container">
@@ -33,7 +33,7 @@
   <section id="tool-section">
     <h2>What does saying yes actually cost?</h2>
     <p class="section-intro">
-      Model the first-year economics of a major retailer launch — slotting fees, free fills,
+      Model the first-year economics of a major retailer launch: slotting fees, free fills,
       deduction erosion, and the cash conversion gap that revenue projections hide.
     </p>
   </section>
@@ -52,20 +52,23 @@
       <div class="verdict-card">
         <div class="verdict-col">
           <div class="verdict-label" id="verdict-broker-label">Broker's Projection</div>
-          <div class="verdict-value" id="verdict-broker-value">$499,200</div>
+          <div class="verdict-value" id="verdict-broker-value">$637,312</div>
           <div class="verdict-sub" id="verdict-broker-sub">Year 1 gross revenue</div>
         </div>
         <div class="verdict-divider"></div>
         <div class="verdict-col">
           <div class="verdict-label">Peak Financing Need</div>
-          <div class="verdict-value verdict-value--red" id="verdict-trough-value">−$156,352</div>
-          <div class="verdict-sub" id="verdict-trough-sub">Working capital at the trough — Month 1</div>
+          <div class="verdict-value verdict-value--red" id="verdict-trough-value">−$91,979</div>
+          <div class="verdict-sub" id="verdict-trough-sub">Working capital at the trough, Month 1</div>
+          <dl class="trough-breakdown" id="trough-breakdown" aria-label="What makes up the trough"></dl>
         </div>
       </div>
       <p class="verdict-line" id="verdict-line">
-        You'd need <strong>$156,352</strong> in working capital to fund this launch — deepest in
-        Month 1, before the payment terms catch up. It does not turn cash-positive within Year 1.
-        The $499,200 projection never shows it.
+        You'd need <strong>$91,979</strong> in working capital to fund this launch, deepest in
+        Month 1, before the payment terms catch up. The running balance is still <strong>−$1,584</strong> at
+        Month 12, with $43,550 invoiced and not yet collected. Counting that receivable, Year 1 nets
+        to $41,966, and in steady state the account adds cash every month. The $637,312 projection
+        never shows the trough.
       </p>
       <p class="verdict-sensitivity" id="verdict-sensitivity"></p>
     </section>
@@ -74,7 +77,7 @@
     <div class="controls-head">
       <h3 class="controls-title">Model your launch</h3>
       <p class="controls-note">
-        Pre-loaded with the Cinderhaven example below. Change any input — the numbers and chart
+        Pre-loaded with the Cinderhaven example below. Change any input and the numbers and chart
         update as you type.
       </p>
     </div>
@@ -96,7 +99,7 @@
         <div class="form-field">
           <label for="doors">Number of Doors</label>
           <input type="number" id="doors" name="doors" min="1" step="1"
-                 value="1200" placeholder="e.g. 1200" required>
+                 value="400" placeholder="e.g. 400" required>
           <span class="field-hint">Stores stocking your product</span>
           <span class="field-error" id="doors-error"></span>
         </div>
@@ -112,7 +115,7 @@
         <div class="form-field">
           <label for="unit_price_wholesale">Wholesale Price / Unit ($)</label>
           <input type="number" id="unit_price_wholesale" name="unit_price_wholesale"
-                 min="0.01" step="0.01" value="1.00" placeholder="e.g. 1.00" required>
+                 min="0.01" step="0.01" value="3.83" placeholder="e.g. 3.83" required>
           <span class="field-hint">What the retailer pays you</span>
           <span class="field-error" id="unit_price_wholesale-error"></span>
         </div>
@@ -120,7 +123,7 @@
         <div class="form-field">
           <label for="cogs_per_unit">COGS / Unit ($)</label>
           <input type="number" id="cogs_per_unit" name="cogs_per_unit"
-                 min="0.01" step="0.01" value="0.45" placeholder="e.g. 0.45" required>
+                 min="0.01" step="0.01" value="2.20" placeholder="e.g. 2.20" required>
           <span class="field-hint">Your landed cost per unit</span>
           <span class="field-error" id="cogs_per_unit-error"></span>
         </div>
@@ -136,8 +139,8 @@
         <div class="form-field">
           <label for="broker_projection">Broker's Year 1 Projection ($)</label>
           <input type="number" id="broker_projection" name="broker_projection"
-                 min="0" step="100" value="499200" placeholder="e.g. 499200">
-          <span class="field-hint">Optional — the top-line number to reality-check</span>
+                 min="0" step="100" value="637312" placeholder="e.g. 637312">
+          <span class="field-hint">Optional. The top-line number to reality-check</span>
         </div>
 
       </div>
@@ -170,7 +173,7 @@
       </p>
 
       <!-- Dynamic line-item breakdown (populated by JS) -->
-      <h3 class="chart-title breakdown-title">Where the money goes — Year 1</h3>
+      <h3 class="chart-title breakdown-title">Where the money goes, Year 1</h3>
       <div id="line-items-table"></div>
 
       <!-- Download / compare -->
@@ -187,7 +190,7 @@
       </div>
 
       <section id="compare-section">
-        <h3 class="section-title" style="font-family:var(--font-serif); font-size:18px; font-weight:700; margin-bottom:16px;">Retailer comparison — realistic scenario</h3>
+        <h3 class="section-title" style="font-family:var(--font-serif); font-size:18px; font-weight:700; margin-bottom:16px;">Retailer comparison, realistic scenario</h3>
         <div class="compare-table-wrapper">
           <table class="compare-table">
             <thead>
@@ -214,12 +217,12 @@
     <!-- Case study: Cinderhaven, national mass retailer launch -->
     <section id="case-study-section">
       <div class="cs-eyebrow">Case Study</div>
-      <h2 class="cs-headline">Cinderhaven Provisions: The $499K Question</h2>
+      <h2 class="cs-headline">Cinderhaven Provisions: The $637K Question</h2>
       <p class="cs-setup">
         A specialty food brand with four SKUs accepts an invitation from a
-        national mass retailer to 1,200 doors. The broker projects $499,200 in Year 1 revenue — a top-line
+        national mass retailer to 400 doors. The broker projects $637,312 in Year 1 revenue, a top-line
         number that says nothing about when the cash arrives. Funding the launch
-        through its cash trough takes $156,352 in working capital, and the trough
+        through its cash trough takes $91,979 in working capital, and the trough
         hits in Month 1, before the first payment clears.
       </p>
 
@@ -227,13 +230,13 @@
       <div class="cs-gap-card">
         <div class="cs-gap-col">
           <div class="cs-gap-label">Broker's Projection</div>
-          <div class="cs-gap-value">$499,200</div>
+          <div class="cs-gap-value">$637,312</div>
           <div class="cs-gap-sub">Year 1 gross revenue</div>
         </div>
         <div class="cs-gap-divider"></div>
         <div class="cs-gap-col">
           <div class="cs-gap-label">Peak Financing Need</div>
-          <div class="cs-gap-value cs-gap-value--red">−$156,352</div>
+          <div class="cs-gap-value cs-gap-value--red">−$91,979</div>
           <div class="cs-gap-sub">Working capital at the trough, Month 1</div>
         </div>
       </div>
@@ -249,35 +252,35 @@
         <tbody>
           <tr>
             <td>Gross Year 1 Revenue</td>
-            <td class="cs-table-amount cs-positive">$499,200</td>
+            <td class="cs-table-amount cs-positive">$637,312</td>
           </tr>
           <tr>
             <td>Upfront Allowances (New Store)</td>
-            <td class="cs-table-amount cs-negative">−$48,000</td>
+            <td class="cs-table-amount cs-negative">−$16,000</td>
           </tr>
           <tr>
-            <td>Free Fills (1 case / SKU / door)</td>
-            <td class="cs-table-amount cs-negative">−$86,400</td>
+            <td>Free Fills (1 case of 12 / SKU / door, assumed)</td>
+            <td class="cs-table-amount cs-negative">−$42,240</td>
           </tr>
           <tr>
             <td>Trade Spend (12% of gross)</td>
-            <td class="cs-table-amount cs-negative">−$59,904</td>
+            <td class="cs-table-amount cs-negative">−$76,477</td>
           </tr>
           <tr>
-            <td>Learning-Curve Chargebacks (months 1–3)</td>
-            <td class="cs-table-amount cs-negative">−$14,976</td>
+            <td>Learning-Curve Chargebacks (months 1 to 3)</td>
+            <td class="cs-table-amount cs-negative">−$19,119</td>
           </tr>
           <tr>
-            <td>Ongoing Deductions (1% steady-state, months 4–12)</td>
-            <td class="cs-table-amount cs-negative">−$3,744</td>
+            <td>Ongoing Deductions (1% steady-state, months 4 to 12)</td>
+            <td class="cs-table-amount cs-negative">−$4,780</td>
           </tr>
           <tr>
             <td>Broker Commission (5%)</td>
-            <td class="cs-table-amount cs-negative">−$24,960</td>
+            <td class="cs-table-amount cs-negative">−$31,866</td>
           </tr>
           <tr>
             <td>COGS</td>
-            <td class="cs-table-amount cs-negative">−$224,640</td>
+            <td class="cs-table-amount cs-negative">−$366,080</td>
           </tr>
           <tr>
             <td>Ops Overhead ($3,232/mo)</td>
@@ -285,37 +288,39 @@
           </tr>
           <tr>
             <td>Cash Collection Lag (Net-30 terms)</td>
-            <td class="cs-table-amount cs-negative">−$34,112</td>
+            <td class="cs-table-amount cs-negative">−$43,550</td>
           </tr>
           <tr class="cs-table-total">
             <td><strong>Net Year 1 Cash Impact</strong></td>
-            <td class="cs-table-amount cs-negative"><strong>−$36,320</strong></td>
+            <td class="cs-table-amount cs-negative"><strong>−$1,584</strong></td>
           </tr>
           <tr class="cs-table-total">
             <td><strong>Peak Cash Trough (Month 1)</strong></td>
-            <td class="cs-table-amount cs-negative"><strong>−$156,352</strong></td>
+            <td class="cs-table-amount cs-negative"><strong>−$91,979</strong></td>
           </tr>
         </tbody>
       </table>
       <p class="cs-footnote">
-        Source: Lailara LLC analysis using Cinderhaven Provisions, a synthetic dataset modeling a $25M specialty food brand. Cinderhaven is not a real company — it exists to demonstrate methodology without exposing client data.
-        4 SKUs, 1,200 doors at a national mass retailer, wholesale price $1.00, velocity 2 units/SKU/door/week.
+        Source: Lailara LLC analysis using Cinderhaven Provisions, a fictional company. Its figures are a synthetic dataset modeling a $25M specialty food brand, built to demonstrate methodology without exposing client data.
+        4 SKUs, 400 doors at a national mass retailer, wholesale price $3.83, unit cost $2.20 (42.6% margin),
+        velocity 2 units/SKU/door/week. Free fills assume a 12-unit case: the dataset has no case pack for
+        these SKUs, so the case size is an assumption, not a dataset figure.
       </p>
 
       <!-- Insight paragraph -->
       <p class="cs-insight">
         Revenue recognition and cash collection are not the same thing. The brand
-        invoices $41,600 in Month 1, but with the national mass retailer's Net-30 terms and
+        invoices $53,109 in Month 1, but with the national mass retailer's Net-30 terms and
         the deduction netting that accompanies first-shipment allowances and free
         fills, the first cash does not arrive until Month 2. Meanwhile, COGS and operating overhead
-        flow out every month. The result is a $156,352 working capital requirement
-        at the trough in Month 1 — the peak financing need the launch has to fund,
+        flow out every month. The result is a $91,979 working capital requirement
+        at the trough in Month 1, the peak financing need the launch has to fund,
         a number that does not appear in the broker's projection and one that has
-        surprised better-capitalized brands than Cinderhaven. The −$36,320 year-1
-        ending position is milder because it is mostly timing: about 94% of it is
-        the Month-12 invoice, collected in Month 13. Back that out and Year 1 nets
-        to roughly −$2,208, near breakeven, with the account cash-positive in
-        steady state.
+        surprised better-capitalized brands than Cinderhaven. The −$1,584 year-1
+        ending position looks like breakeven only because of timing: the $43,550
+        Month-12 invoice is collected in Month 13. Count it and Year 1 earns
+        $41,966, with the account cash-positive in steady state. The launch is
+        profitable; the brand still has to finance $91,979 to get there.
       </p>
 
       <!-- CTA back to the live model -->
@@ -330,6 +335,6 @@
 </div>
 
 <script src="/plotly-basic.min.js"></script>
-<script src="/app.js?v=16"></script>
+<script src="/app.js?v=19"></script>
 </body>
 </html>

@@ -513,3 +513,39 @@ hardcodes Cinderhaven line items in HTML while the Live Model renders them from
 `compute_line_items` — those can drift, and nothing guards it.
 
 ---
+
+---
+
+## 2026-12-01: Trough breakdown, verdict line, dash sweep
+
+**Did:** Itemized the trough under the verdict figure (model-computed
+`trough_breakdown`), rewrote the verdict line to agree with the case study's
+-$2,208 ex-timing figure, added "fictional company" to the footnote, removed em
+and en dashes from rendered copy. 126 tests pass. Deployed (7c7e6c3) and verified
+live with a cache-busted fetch and a render at 1440px and 375px.
+
+**Open:** Owner ruling pending on the $1.00 default wholesale price. Canon implies
+about $3.83 a unit (CY2025 B2B revenue / units). Any change moves three canon
+registry rows and every quote of them; see the session report.
+
+**Flagged, not fixed:** one inline `<script>` on the page is blocked by the CSP
+`script-src 'self'` (pre-existing at d43cfa5). Excel labels and API error details
+still contain em dashes.
+
+---
+
+## 2026-12-01: Default example moves to the canon price (signed)
+
+**Did:** Owner ruling: $3.83 wholesale, $2.20 COGS (42.6% margin as computed), 400 doors, 2.0 units/SKU/door/week, free fills one 12-unit case per SKU per door (labelled on the page as an assumption; canon has no case pack). Defaults, golden tests, case study and verdict rewritten. Owner signed the canon rows (platform PR #6, e374ae4). Live at 1dda4e6; app.js cache bumped to v=19.
+
+**Figures as printed:** $637,312 gross; -$1,584 Year 1 net cash; -$91,979 peak trough, Month 1. Counting the Month-12 receivable, Year 1 earns $41,966. Breakeven velocity 2.04.
+
+**Open:** the tool video still shows the old tool (re-record; in the owner's tracker). Ops overhead stays $3,232/month at 400 doors (no ruling moved it).
+
+---
+
+## 2026-12-02: Retired launch figures vendored
+
+**Did:** Re-vendored the platform canon (55 retired tokens). The 2026-05-26 plan keeps its old launch figures as dated history, allowed token by token in the new `.canonical-allowlist`. Drift gate clean, 126 tests pass. No visible change.
+
+**Correction:** the inline `<script>` the CSP blocks (noted in an earlier entry) is injected by Cloudflare. It is not in this repo.

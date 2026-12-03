@@ -14,12 +14,12 @@ let calcSeq = 0;                    // monotonic id — drops stale /api/calcula
 // never an empty form. "Reset to example" restores it.
 const EXAMPLE_INPUTS = {
   retailer: 'walmart',
-  doors: '1200',
+  doors: '400',
   skus: '4',
-  unit_price_wholesale: '1.00',
-  cogs_per_unit: '0.45',
+  unit_price_wholesale: '3.83',
+  cogs_per_unit: '2.20',
   velocity: '2.0',
-  broker_projection: '499200',
+  broker_projection: '637312',
 };
 
 const LIVE_INPUT_IDS = [
@@ -29,9 +29,9 @@ const LIVE_INPUT_IDS = [
 
 // ── Retailer context callout ───────────────────────────────────────────────
 const RETAILER_CONTEXT = {
-  walmart:        'Net-30 payment terms, 12% trade spend in months 1–3, and free fills (1 case/SKU/door) before any revenue arrives.',
+  walmart:        'Net-30 payment terms, 12% trade spend in months 1 to 3, and free fills (1 case/SKU/door) before any revenue arrives.',
   whole_foods:    'No new-store allowances, but $5,000 slotting per SKU is due at listing. Distributor A\'s 30-day terms ease the cash cycle relative to the national mass retailer.',
-  costco:         'No slotting, low 6% trade spend, 30-day terms — but $3,500/mo operational overhead and 2-unit packs change the per-door economics significantly.',
+  costco:         'No slotting, low 6% trade spend, 30-day terms, but $3,500/mo operational overhead and 2-unit packs change the per-door economics significantly.',
   regional_chain: 'Lower volume, more forgiving terms: $1,500 slotting per SKU, 8% trade spend, and under 1% steady-state deductions.',
 };
 
@@ -48,7 +48,7 @@ function setLive(state) {
   if (state === 'calc') {
     el.textContent = 'Updating…';
   } else if (state === 'offline') {
-    el.textContent = 'Couldn’t reach the server — showing last result';
+    el.textContent = 'Couldn’t reach the server. Showing last result';
     el.classList.add('stale');
   } else {
     el.textContent = 'Live · updates as you type';
@@ -137,20 +137,71 @@ function buildVerdictLine(d) {
   const broker = d.summary.broker_projection_year1;
 
   if (trough >= 0) {
-    return `This launch never runs cash-negative — no working-capital gap in Year 1. ` +
+    return `This launch never runs cash-negative: no working-capital gap in Year 1. ` +
            `Net Year 1 cash impact lands at <strong>${formatTableCurrency(net)}</strong>.`;
   }
 
   let s = `You'd need <strong>${formatTableCurrency(Math.abs(trough))}</strong> in working ` +
-          `capital to fund this launch — deepest in Month ${d.trough_month}, before the ` +
+          `capital to fund this launch, deepest in Month ${d.trough_month}, before the ` +
           `payment terms catch up.`;
-  s += d.break_even_month
-    ? ` It turns cash-positive by Month ${d.break_even_month}.`
-    : ` It does not turn cash-positive within Year 1.`;
+  if (d.break_even_month) {
+    s += ` It turns cash-positive by Month ${d.break_even_month}.`;
+  } else {
+    // The Month-12 balance mixes a real shortfall with receivables that simply
+    // land after the window. Separate them so the line agrees with the model.
+    const uncollected = Math.abs(d.summary.uncollected_at_year_end);
+    if (uncollected > 0) {
+      const cum = d.cumulative_cash_position;
+      const lastMonthDelta = cum[cum.length - 1] - cum[cum.length - 2];
+      s += ` The running balance is still <strong>${formatTableCurrency(net)}</strong> at ` +
+           `Month 12, with ${formatTableCurrency(uncollected)} invoiced and not yet ` +
+           `collected. Counting that receivable, Year 1 nets to ${formatTableCurrency(net + uncollected)}`;
+      s += lastMonthDelta > 0
+        ? `, and in steady state the account adds cash every month.`
+        : `, and the account is still losing cash each month at Month 12.`;
+    } else {
+      s += ` It does not turn cash-positive within Year 1.`;
+    }
+  }
   if (brokerProvided) {
-    s += ` The ${formatTableCurrency(broker)} projection never shows it.`;
+    s += ` The ${formatTableCurrency(broker)} projection never shows the trough.`;
   }
   return s;
+}
+
+// What the trough is made of, itemized under the trough figure. Rows come from
+// the model's trough_breakdown (costs negative, collections positive) and sum to
+// trough_value; zero rows are omitted.
+function renderTroughBreakdown(d) {
+  const el = document.getElementById('trough-breakdown');
+  if (!el) return;
+  el.replaceChildren();
+  if (d.trough_value >= 0 || !d.trough_breakdown) return;
+
+  const m = d.trough_month;
+  const span = m === 1 ? 'one month' : `${m} months`;
+  const b = d.trough_breakdown;
+  const rows = [
+    ['Upfront allowances', b.upfront_allowances],
+    ['Slotting fees', b.slotting],
+    ['Free fills', b.free_fills],
+    [`COGS, ${span}`, b.cogs],
+    [`Overhead, ${span}`, b.ops_overhead],
+    [`Cash collected by Month ${m}`, b.cash_collected],
+  ].filter(([, v]) => Math.round(v) !== 0);
+  rows.push(['Total', d.trough_value]);
+
+  rows.forEach(([label, value], i) => {
+    const dt = document.createElement('dt');
+    const dd = document.createElement('dd');
+    dt.textContent = label;
+    dd.textContent = formatTableCurrency(value);
+    if (i === rows.length - 1) {
+      dt.className = 'tb-total';
+      dd.className = 'tb-total';
+    }
+    el.append(dt, dd);
+  });
 }
 
 function updateVerdict(scenario) {
@@ -179,9 +230,10 @@ function updateVerdict(scenario) {
   troughValueEl.textContent = formatTableCurrency(trough);
   troughValueEl.classList.toggle('verdict-value--red', trough < 0);
   troughSubEl.textContent = trough < 0
-    ? `Working capital at the trough — Month ${d.trough_month}`
+    ? `Working capital at the trough, Month ${d.trough_month}`
     : 'No working-capital gap in Year 1';
 
+  renderTroughBreakdown(d);
   lineEl.innerHTML = buildVerdictLine(d);
 }
 
@@ -216,7 +268,7 @@ function updateSensitivity() {
   }
 
   el.textContent = breakeven > current
-    ? `Needs ~${be} units/SKU/door/week to break even in Year 1 — above the current ${current.toFixed(1)} assumption.`
+    ? `Needs ~${be} units/SKU/door/week to break even in Year 1, above the current ${current.toFixed(1)} assumption.`
     : `Stays cash-positive in Year 1 down to ~${be} units/SKU/door/week.`;
 }
 
@@ -233,10 +285,24 @@ function renderLineItems(scenario) {
   html += '<th>Line Item</th><th class="cs-table-amount">Amount</th>';
   html += '</tr></thead><tbody>';
 
-  items.forEach(item => {
+  // Whole-dollar rows must add up to the whole-dollar net as printed. Round each
+  // row, then move the leftover dollars to the rows that rounding moved furthest
+  // (largest-remainder), so the table foots without changing the net.
+  const shown = items.map(item => Math.round(item.amount));
+  let gap = Math.round(net) - shown.reduce((a, v) => a + v, 0);
+  const order = items
+    .map((item, i) => ({ i, err: item.amount - shown[i] }))
+    .sort((x, y) => (gap > 0 ? y.err - x.err : x.err - y.err));
+  for (let k = 0; gap !== 0 && k < order.length; k++) {
+    const step = gap > 0 ? 1 : -1;
+    shown[order[k].i] += step;
+    gap -= step;
+  }
+
+  items.forEach((item, i) => {
     const cls = item.amount < 0 ? 'cs-negative' : 'cs-positive';
     html += '<tr><td>' + escapeHtml(item.label) + '</td>';
-    html += '<td class="cs-table-amount ' + cls + '">' + formatTableCurrency(item.amount) + '</td></tr>';
+    html += '<td class="cs-table-amount ' + cls + '">' + formatTableCurrency(shown[i]) + '</td></tr>';
   });
 
   const netCls = net < 0 ? 'cs-negative' : 'cs-positive';
@@ -476,8 +542,8 @@ async function runCalculation({ source }) {
       setLive('offline');
     } else {
       errorEl.textContent = (err.name === 'AbortError')
-        ? 'Request timed out — the server may be starting up. Please try again.'
-        : 'Network error — is the server running?';
+        ? 'Request timed out. The server may be starting up. Please try again.'
+        : 'Network error. Is the server running?';
       setLive('live');
     }
   } finally {
@@ -561,7 +627,7 @@ function renderCompareTable(data) {
   tbody.innerHTML = '';
   data.retailers.forEach(r => {
     const tr = document.createElement('tr');
-    const breakEven = r.break_even_month !== null ? `Month ${r.break_even_month}` : '—';
+    const breakEven = r.break_even_month !== null ? `Month ${r.break_even_month}` : 'Not in Year 1';
     const troughClass = r.trough_value < 0 ? ' class="negative"' : '';
     const netClass = r.net_cash_impact_year1 < 0 ? ' class="negative"' : '';
     tr.innerHTML = `
@@ -609,8 +675,8 @@ document.getElementById('compare-btn').addEventListener('click', async () => {
 
   } catch (err) {
     errorEl.textContent = (err.name === 'AbortError')
-      ? 'Request timed out — please try again.'
-      : 'Network error — is the server running?';
+      ? 'Request timed out. Please try again.'
+      : 'Network error. Is the server running?';
   } finally {
     req.done();
     clearTimeout(coldStartId);
@@ -659,8 +725,8 @@ document.getElementById('download-btn').addEventListener('click', async () => {
 
   } catch (err) {
     errorEl.textContent = (err.name === 'AbortError')
-      ? 'Request timed out — please try again.'
-      : 'Download failed — please try again.';
+      ? 'Request timed out. Please try again.'
+      : 'Download failed. Please try again.';
   } finally {
     req.done();
     btn.disabled = false;
