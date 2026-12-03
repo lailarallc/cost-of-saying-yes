@@ -3,12 +3,9 @@
 # falls: give a figure a key (or stop printing it) and delete its row. listed=yes: the read map names it, and
 # U19 owes its key; listed=no: U22 works it down. Generated from the 2026-11-15 manifest pass.
 file_line	printed	exact_value	meaning	source	kind	listed
-README.md:64	50 SKUs	50	SKU universe	reference/canonical_values.json universe.skus_total.all_time	prose-only	no
 README.md:64	5 product lines	5	product-line count	reference/canonical_values.json universe.product_lines.all_time	prose-only	no
 README.md:64	6 retailers	6	retailer count	reference/canonical_values.json universe.retailers.all_time	prose-only	no
 README.md:65	4-SKU	4	SKUs in launch subset	static/app.js:18	assumption	no
-README.md:65	50-SKU	50	SKU universe	reference/canonical_values.json universe.skus_total.all_time	prose-only	no
-README.md:9	$499K	499200	gross revenue year 1	model/defaults.py:66 CINDERHAVEN_VALIDATED.gross_revenue_year1	fixed-input	no
 README.md:9	$156K	156352	working capital needed = magnitude of peak cash trough, month 1	model/defaults.py:80 CINDERHAVEN_VALIDATED.peak_cash_trough	assumption	no
 model/defaults.py:10	chargeback_rate_steady: 0.01	1	Walmart chargeback rate months 4-12	constant RETAILER_DEFAULTS.walmart	assumption	no
 model/defaults.py:11	new_store_allowance_per_sku_per_door: 10.00	10	Walmart new-store allowance $ per SKU per door	constant RETAILER_DEFAULTS.walmart	assumption	no
@@ -36,9 +33,7 @@ static/app.js:21	velocity: '2.0'	2.0	example input: units/SKU/door/week	constant
 static/app.js:22	broker_projection: '499200'	499200	example input: broker year-1 projection [not a keyable figure: form example input (broker projection); the model output it matches is the gross_revenue key]	constant EXAMPLE_INPUTS	assumption	no
 static/app.js:32	12% trade spend	12	Walmart trade spend rate (retailer context callout)	model/defaults.py:8	assumption	no
 static/index.html:139	"value=""499200"""	499200	broker projection input default [not a keyable figure: input default value for the broker projection field]	constant (form default)	assumption	no
-static/index.html:217	$499K	499200	gross revenue year 1	model/defaults.py:66 CINDERHAVEN_VALIDATED.gross_revenue_year1	fixed-input	no
 static/index.html:220	1,200 doors	1200	Walmart doors in launch (example input)	static/app.js:17 EXAMPLE_INPUTS.doors	assumption	no
-static/index.html:222	$156,352	156352	working capital needed = magnitude of peak cash trough, month 1	model/defaults.py:80 CINDERHAVEN_VALIDATED.peak_cash_trough	assumption	no
 static/index.html:256	−$48,000	-48000	upfront new-store allowances, year 1	model/defaults.py:67 CINDERHAVEN_VALIDATED.upfront_allowances	fixed-input	no
 static/index.html:260	−$86,400	-86400	free fills, year 1	model/defaults.py:68 CINDERHAVEN_VALIDATED.free_fills	fixed-input	no
 static/index.html:263	12%	12	Walmart trade spend rate	model/defaults.py:8 RETAILER_DEFAULTS.walmart.trade_spend_rate	assumption	no
@@ -58,10 +53,8 @@ static/index.html:302	1,200 doors	1200	Walmart doors in launch (example input)	s
 static/index.html:302	$1.00	1.00	wholesale price per unit (example input)	static/app.js:19 EXAMPLE_INPUTS.unit_price_wholesale	assumption	no
 static/index.html:302	2 units/SKU/door/week	2	velocity units/SKU/door/week (example input)	static/app.js:21 EXAMPLE_INPUTS.velocity	assumption	no
 static/index.html:308	$41,600	41600	month-1 invoice (4 x 1200 x 2 x 52/12 x $1.00)	model/calculator.py on example inputs	fixed-input	no
-static/index.html:311	$156,352	156352	working capital needed = magnitude of peak cash trough, month 1	model/defaults.py:80 CINDERHAVEN_VALIDATED.peak_cash_trough	assumption	no
 static/index.html:315	94%	93.92	share of year-1 ending position that is the uncollected month-12 receivable (34112/36320)	model/defaults.py:86,76	assumption	no
 static/index.html:317	−$2,208	-2208	year-1 P&L excluding receivable timing	model/defaults.py:87 CINDERHAVEN_VALIDATED.year1_pl_ex_timing	assumption	no
-static/index.html:66	$156,352	156352	working capital needed = magnitude of peak cash trough, month 1	model/defaults.py:80 CINDERHAVEN_VALIDATED.peak_cash_trough	assumption	no
 static/index.html:99	"value=""1200"""	1200	doors input default	constant (form default)	assumption	no
 test_golden.py:20	-103584.0	-103584	total deductions year 1 (golden)	model/calculator.py on example inputs	fixed-input	no
 test_golden.py:21	395616.0	395616	net revenue year 1 (golden)	model/calculator.py on example inputs	fixed-input	no
