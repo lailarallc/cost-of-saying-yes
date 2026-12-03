@@ -270,6 +270,12 @@ Each entry:
   row, the cent rounding it actually carries.
 - **Superseded:** the 2026-12-01 "Do not change the $1.00 default" line above.
 
+### 2026-12-02: Any change to a file in static/ bumps its version in index.html
+
+- **Why:** live assets are cached for 4 hours, and this has now gone wrong twice (FAILURES 2026-06-23, 2026-12-02).
+- **Scope:** every asset index.html loads: `style.css`, `app.js`, `plotly-basic.min.js`.
+- **Do not:** deploy a changed asset under its old version, or with no version.
+
 ---
 
 ## Reversed / Superseded

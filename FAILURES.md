@@ -218,6 +218,32 @@ the data entirely — the red dashed line already shows where the crossing is.
 
 **Tags:** plotly, annotations, layout, collision, bar-chart, responsive
 
+### 2026-12-02: Changed app.js and shipped it without bumping its version
+
+**Attempted:** Deployed new defaults and rounding in `static/app.js` with `index.html` still loading `/app.js?v=18`.
+
+**Why it didn't work:** the live file is cached for 4 hours, so a returning visitor could run the old script under the new page. The tests do not check the version. Found by reading the live cache header, after the deploy. Same cause as the 2026-06-23 entry.
+
+**What we tried instead:** `v=19`, a second deploy.
+
+**Siblings:** `style.css` did not change this session. `plotly-basic.min.js` carries no version and did not change; a future Plotly swap would hit the same problem.
+
+**Status:** Resolved
+
+**Tags:** caching, cache-buster, deploy, app-js
+
+### 2026-12-02: A stopped gate was never rerun
+
+**Attempted:** Stopped the website tool-label gate when it ran past 2 minutes, planning to rerun it after the deploy.
+
+**Why it didn't work:** it was not rerun before the work was reported done. Its stop also cut off the glued-text check and the dash check chained behind it.
+
+**What we tried instead:** Reran it at wrap, limited to the two changed tools: clean.
+
+**Status:** Resolved. The dash check on the website diff was not rerun.
+
+**Tags:** gates, verification, process
+
 ### 2026-06-23 — FastAPI StaticFiles caches stale CSS and JS during development
 
 **Attempted:** Rewrote `static/style.css` (added tab rules) and `static/app.js` (added `renderLineItems`, tab switching, `formatTableCurrency`). Expected the preview server to serve the updated files.

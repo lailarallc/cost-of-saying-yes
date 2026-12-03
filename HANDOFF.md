@@ -549,3 +549,17 @@ still contain em dashes.
 **Did:** Re-vendored the platform canon (55 retired tokens). The 2026-05-26 plan keeps its old launch figures as dated history, allowed token by token in the new `.canonical-allowlist`. Drift gate clean, 126 tests pass. No visible change.
 
 **Correction:** the inline `<script>` the CSP blocks (noted in an earlier entry) is injected by Cloudflare. It is not in this repo.
+
+---
+
+## 2026-12-02: Wrap, launch price job
+
+**Started from:** the owner's "signed" on the three launch_model rows.
+
+**Did:** merged the canon, pushed six consumer repos, deployed and checked the live pages. At wrap, ran the tool-label gate that had been stopped mid-run: launch-cost and ask, 2 pages, 0 violations. The glued-text gate runs in the website's deploy workflow, which passed.
+
+**Corrections to the session report:** the blocked inline script is injected by Cloudflare, not by the browser pane. The cleanup was 6 worktrees plus one clone, not 7 worktrees plus a clone. The case study tab was read as text at 1440px and seen only at the top at 375px; its table was not seen at 375px.
+
+**State:** live at v=19. No fetched consumer main holds the old rows (grep of canonical_values.json). The old figures are now on the retired list (another session).
+
+**Next:** look at the case study table at 375px. Re-record the launch-cost tool video and the retail-readiness-launch video.
