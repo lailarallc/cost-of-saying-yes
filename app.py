@@ -206,8 +206,8 @@ def compute_line_items(inp: ScenarioInput, scenario: str) -> list[dict]:
     items.extend([
         {"label": "Free Fills", "amount": round(-free_fills, 2)},
         {"label": f"Trade Spend ({trade_pct} of gross)", "amount": round(-trade_spend, 2)},
-        {"label": "Learning-Curve Chargebacks (months 1–3)", "amount": round(-learning_cb, 2)},
-        {"label": "Ongoing Deductions (months 4–12)", "amount": round(-steady_cb, 2)},
+        {"label": "Learning-Curve Chargebacks (months 1-3)", "amount": round(-learning_cb, 2)},
+        {"label": "Ongoing Deductions (months 4-12)", "amount": round(-steady_cb, 2)},
         {"label": f"Broker Commission ({broker_pct})", "amount": round(-broker, 2)},
         {"label": "COGS", "amount": round(-cogs, 2)},
         {"label": f"Ops Overhead ({ops_monthly}/mo)", "amount": round(-ops, 2)},
@@ -272,7 +272,7 @@ def compare(inp: CompareInput):
         raise HTTPException(status_code=422, detail=str(e))
     except Exception:
         logger.exception("Compare calculation failed")
-        raise HTTPException(status_code=500, detail="Compare calculation failed — please try again")
+        raise HTTPException(status_code=500, detail="Compare calculation failed. Please try again")
 
 
 @app.post("/api/calculate")
@@ -307,7 +307,7 @@ def calculate(inp: ScenarioInput):
         return response
     except Exception:
         logger.exception("Calculation failed")
-        raise HTTPException(status_code=500, detail="Calculation failed — please try again")
+        raise HTTPException(status_code=500, detail="Calculation failed. Please try again")
 
 
 @app.post("/api/download/excel")
@@ -335,7 +335,7 @@ def download_excel(inp: ScenarioInput):
         raise
     except Exception:
         logger.exception("Excel generation failed")
-        raise HTTPException(status_code=500, detail="Excel generation failed — please try again")
+        raise HTTPException(status_code=500, detail="Excel generation failed. Please try again")
 
 
 @app.get("/api/health")
