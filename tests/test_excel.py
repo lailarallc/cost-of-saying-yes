@@ -139,3 +139,26 @@ class TestScenarioSheetDeductions:
                     f"{scenario_name} row {row} deduction is {val} — must be negative "
                     "for neg_currency format to render it red"
                 )
+
+
+# ---------------------------------------------------------------------------
+# Visitor-facing text carries no em or en dashes (DECISIONS 2026-12-01)
+# ---------------------------------------------------------------------------
+
+class TestNoDashesInWorkbook:
+
+    def test_no_em_or_en_dash_in_any_cell_or_footer(self, wb):
+        """The downloaded workbook is visitor-facing copy, so the page's dash rule
+        applies to every string cell and every sheet footer."""
+        dashes = ("\u2014", "\u2013")
+        for ws in wb.worksheets:
+            for row in ws.iter_rows():
+                for cell in row:
+                    if isinstance(cell.value, str):
+                        assert not any(d in cell.value for d in dashes), (
+                            f"{ws.title}!{cell.coordinate}: {cell.value!r}"
+                        )
+            for part in (ws.oddFooter.left, ws.oddFooter.center, ws.oddFooter.right):
+                assert not any(d in (part.text or "") for d in dashes), (
+                    f"{ws.title} footer: {part.text!r}"
+                )
