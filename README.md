@@ -30,7 +30,7 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-The suite covers the cash flow engine (`tests/test_calculator.py`), the Excel export (`tests/test_excel.py`), and the API (`tests/test_api.py`). `test_golden.py` locks the Cinderhaven demo figures, and `test_client_mode.py` covers client mode; it skips unless the private `lailara_engagement` package is installed. CI runs the golden and client-mode files plus the canonical drift gate (`python scripts/check_canonical_drift.py`).
+The suite covers the cash flow engine (`tests/test_calculator.py`), the Excel export (`tests/test_excel.py`), and the API (`tests/test_api.py`). `test_golden.py` locks the Cinderhaven demo figures, and `test_client_mode.py` covers client mode; it skips unless the private `lailara_engagement` package is installed. CI runs `tests/`, the golden and client-mode files, and the canonical drift gate (`python scripts/check_canonical_drift.py`).
 
 **Deploy** (Fly.io — `fly.toml` and `Dockerfile` included):
 
