@@ -625,6 +625,8 @@ document.addEventListener('DOMContentLoaded', () => {
 function renderCompareTable(data) {
   const tbody = document.getElementById('compare-tbody');
   tbody.innerHTML = '';
+  // Stacked rows on phones label each cell from its column header.
+  const headers = [...document.querySelectorAll('.compare-table thead th')].map(th => th.textContent.trim());
   data.retailers.forEach(r => {
     const tr = document.createElement('tr');
     const breakEven = r.break_even_month !== null ? `Month ${r.break_even_month}` : 'Not in Year 1';
@@ -637,6 +639,11 @@ function renderCompareTable(data) {
       <td>${breakEven}</td>
       <td${netClass}>${formatCurrency(r.net_cash_impact_year1)}</td>
     `;
+    tr.setAttribute('role', 'row');
+    tr.querySelectorAll('td').forEach((td, i) => {
+      td.setAttribute('role', 'cell');
+      if (i > 0) td.dataset.label = headers[i];
+    });
     tbody.appendChild(tr);
   });
   document.getElementById('compare-section').classList.add('visible');
