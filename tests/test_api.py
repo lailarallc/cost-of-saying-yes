@@ -331,3 +331,10 @@ class TestStaticCaseStudyMatchesModel:
         line = re.search(r'id="verdict-line">(.*?)</p>', html, re.S).group(1)
         assert f"${abs(round(trough)):,}" in line
         assert f"\u2212${abs(round(net)):,}" in line
+        # the receivable still owed at Month 12, and the Year 1 net once it is counted
+        data = client.post("/api/calculate", json=VALID_PAYLOAD).json()["realistic"]
+        uncollected = -data["summary"]["uncollected_at_year_end"]
+        flat = " ".join(line.split())
+        assert f"${round(uncollected):,} invoiced and not yet collected" in flat
+        assert f"Year 1 nets to ${round(net + uncollected):,}" in flat
+        assert f"The ${gross:,} projection" in flat
