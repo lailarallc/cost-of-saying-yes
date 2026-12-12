@@ -25,7 +25,7 @@ Scheduled review, overdue since 2026-10-25. No owner interview (batch run); open
 
 - Case study table at 375px: needs a browser pass; this batch run had none (still open from HANDOFF 2026-12-02).
 - Re-recording the launch-cost tool video: owner task.
-- `requirements.txt` unpinned; deploy workflow uses `setup-flyctl@master`: dependency and production-path changes, logged for the owner.
+- ~~`requirements.txt` unpinned; deploy workflow uses `setup-flyctl@master`~~: both done 2026-12-12 on owner approval (pins on this branch; flyctl pin on `claude/pin-flyctl-2026-12-12`).
 - README restructure to the README template, and its footer: footer wording conflicts with the page's (owner call).
 - Inline imports in the new tests; client report body dash scan (code review P3, below the confidence gate).
 

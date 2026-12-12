@@ -294,8 +294,13 @@ Each entry:
 
 ### 2026-12-11: Owner-class items left as they are (safe defaults)
 - README footer kept. The README template's footer ("data hygiene and analytics consulting...") conflicts with the README's own ("fractional CFO and launch economics advisory...") and the page's (2026-12-09, "data hygiene and process hygiene"). Company story: owner call.
-- `requirements.txt` stays unpinned and `setup-flyctl@master` stays on the deploy path: dependency versions and the production path are not changed in a batch run.
+- ~~`requirements.txt` stays unpinned and `setup-flyctl@master` stays on the deploy path: dependency versions and the production path are not changed in a batch run.~~ Superseded 2026-12-12 (entry below).
 - client-mode install URL and secret name unchanged; only the hint text changed.
+
+### 2026-12-12: Requirements pinned to the locally resolved versions (NEEDS-YOU #31)
+- **Why:** Owner approved pins with no version change. `fastapi[standard]==0.136.1`, `openpyxl==3.1.5` (requirements.txt), `pytest==8.4.2`, `httpx==0.28.1` (requirements-dev.txt): the versions in the local Python 3.13 environment where all 130 tests pass. A pip dry-run resolves them on Linux for Python 3.13 (Dockerfile, tests.yml) and the dev pair on 3.12 (golden, client-mode).
+- **Call made without asking (for review):** "resolved" read as the local environment; the production image was not inspected (no live access), so if Fly had resolved a newer fastapi or openpyxl, the next deploy moves to these. Transitive deps (starlette, pydantic, uvicorn) stay unpinned. pip-audit not run (new tool).
+- **Scope:** requirements files only. `setup-flyctl` is pinned on its own branch, `claude/pin-flyctl-2026-12-12` (tag 1.6 by SHA; see HANDOFF).
 
 ---
 

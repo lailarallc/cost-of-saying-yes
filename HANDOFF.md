@@ -577,7 +577,14 @@ still contain em dashes.
 **Needs you:**
 - Merge and deploy: the branch changes the Excel download (visitor-visible), so it deploys on push.
 - README footer: three different taglines (README, README template, page). Pick one.
-- Deploy workflow runs `superfly/flyctl-actions/setup-flyctl@master` (unpinned, production path). Pin to a tag?
-- `requirements.txt` has no version pins; the Docker image takes whatever is latest. No audit run (pip-audit not installed).
+- ~~Deploy workflow runs `superfly/flyctl-actions/setup-flyctl@master` (unpinned, production path). Pin to a tag?~~ Done 2026-12-12 on branch `claude/pin-flyctl-2026-12-12`.
+- ~~`requirements.txt` has no version pins~~ Pinned 2026-12-12 (a9dda37). Still open: no audit run (pip-audit not installed); transitive deps unpinned.
 
 **Next:** look at the case study table at 375px. Re-record the launch-cost tool video.
+
+## 2026-12-12: NEEDS-YOU fix brief
+
+- 2026-12-12: #31 PARTIAL — requirements.txt and requirements-dev.txt pinned to the locally resolved versions (a9dda37); pip-audit BLOCKED (new tool).
+- 2026-12-12: #23 DONE on branch `claude/pin-flyctl-2026-12-12` (worktree `cost-of-saying-yes-pin-flyctl-2026-12-12`, ab34be2): `setup-flyctl` pinned to ed8efb3 (tag 1.6, = v1, node24). Latest published release 1.5 is node20, so 1.6 was taken. flyctl CLI itself still floats (`version` defaults to latest).
+- 2026-12-12: #52 HELD — taglines untouched.
+- Tests: tests/ 120, golden 4, client-mode 6 passed before and after (130).
