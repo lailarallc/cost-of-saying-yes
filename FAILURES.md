@@ -244,6 +244,30 @@ the data entirely — the red dashed line already shows where the crossing is.
 
 **Tags:** gates, verification, process
 
+### 2026-12-11: Git Bash `sed -i` turned CRLF files into LF
+
+**Attempted:** edited `model/excel.py` and `client_mode.py` with `sed -i`.
+
+**Why it didn't work:** the working copy lost its CRLF endings. Git normalizes on commit (`* text=auto`), so the diff stayed small, but the working copy no longer matched its siblings.
+
+**What we tried instead:** `unix2dos` on each touched file, then `file` and `git diff --stat` before every commit.
+
+**Status:** Resolved
+
+**Tags:** line-endings, windows, tooling
+
+### 2026-12-11: Client-mode tests ran against a local checkout, not the pinned lib
+
+**Attempted:** ran `test_client_mode.py` locally as CI does.
+
+**Why it didn't work:** `lailara_engagement` imports from the editable install at `engagement-template/lib`, not the v0.2.2 tag CI installs. A pass here does not prove a pass against v0.2.2.
+
+**What we tried instead:** nothing; recorded. CI is the check against the pin.
+
+**Status:** Open (informational)
+
+**Tags:** tests, dependencies, client-mode
+
 ### 2026-06-23 — FastAPI StaticFiles caches stale CSS and JS during development
 
 **Attempted:** Rewrote `static/style.css` (added tab rules) and `static/app.js` (added `renderLineItems`, tab switching, `formatTableCurrency`). Expected the preview server to serve the updated files.

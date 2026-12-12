@@ -563,3 +563,21 @@ still contain em dashes.
 **State:** live at v=19. No fetched consumer main holds the old rows (grep of canonical_values.json). The old figures are now on the retired list (another session).
 
 **Next:** look at the case study table at 375px. Re-record the launch-cost tool video and the retail-readiness-launch video.
+
+---
+
+## 2026-12-11: /improve batch pass (no owner interview)
+
+**Branch:** `claude/improve-2026-12-11`, worktree `C:\Users\mssha\projects\published\cost-of-saying-yes-improve-2026-12-11`. Local commits only: not pushed, merged or deployed.
+
+**Did:** removed em dashes from the Excel workbook (Summary labels, footer) and the client report title; added tests pinning the static case study and verdict copy to the model; added a `tests` CI workflow; fixed the client-mode workflow's version text and missing-secret hint; README now says `python -m uvicorn` and names every test file. Code review: 3 reviewers, 2 findings fixed, 2 P3 left.
+
+**State:** 130 tests pass locally (126 at start); drift gate clean; gitleaks clean over 128 commits.
+
+**Needs you:**
+- Merge and deploy: the branch changes the Excel download (visitor-visible), so it deploys on push.
+- README footer: three different taglines (README, README template, page). Pick one.
+- Deploy workflow runs `superfly/flyctl-actions/setup-flyctl@master` (unpinned, production path). Pin to a tag?
+- `requirements.txt` has no version pins; the Docker image takes whatever is latest. No audit run (pip-audit not installed).
+
+**Next:** look at the case study table at 375px. Re-record the launch-cost tool video.
