@@ -69,4 +69,4 @@ tests/            pytest suite: calculator, Excel export, API
 MIT — see [LICENSE](LICENSE).
 
 ---
-Built by [Lailara LLC](https://lailarallc.com) — fractional CFO and launch economics advisory for $3M–$20M specialty food brands.
+Built by [Lailara LLC](https://lailarallc.com): data and process hygiene for data operations, AI auditing and training, and business intelligence.
