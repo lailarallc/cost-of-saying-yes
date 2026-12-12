@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://lailarallc.com/og/s/launch-cost.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f2e7a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23ffffff' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/style.css?v=5">
+  <link rel="stylesheet" href="/style.css?v=6">
 </head>
 <body>
 <div class="container">
@@ -192,17 +192,17 @@
       <section id="compare-section">
         <h3 class="section-title" style="font-family:var(--font-serif); font-size:18px; font-weight:700; margin-bottom:16px;">Retailer comparison, realistic scenario</h3>
         <div class="compare-table-wrapper">
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th>Retailer</th>
-                <th>Peak trough</th>
-                <th>Trough month</th>
-                <th>Break-even</th>
-                <th>Net cash Y1</th>
+          <table class="compare-table" role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader">Retailer</th>
+                <th role="columnheader">Peak trough</th>
+                <th role="columnheader">Trough month</th>
+                <th role="columnheader">Break-even</th>
+                <th role="columnheader">Net cash Y1</th>
               </tr>
             </thead>
-            <tbody id="compare-tbody"></tbody>
+            <tbody id="compare-tbody" role="rowgroup"></tbody>
           </table>
         </div>
       </section>
@@ -337,6 +337,6 @@
 </div>
 
 <script src="/plotly-basic.min.js"></script>
-<script src="/app.js?v=19"></script>
+<script src="/app.js?v=20"></script>
 </body>
 </html>

@@ -744,6 +744,53 @@ h2 {
 
 .compare-table td.negative { color: var(--color-red); }
 
+/* Phones: rows stack as labeled blocks, nothing scrolls sideways
+   (design system, Tables > Mobile, owner ruling 2026-12-09). */
+@media (max-width: 640px) {
+  .compare-table-wrapper { overflow-x: visible; }
+  .compare-table { min-width: 0; }
+  .compare-table,
+  .compare-table tbody,
+  .compare-table tr,
+  .compare-table td {
+    display: block;
+    width: 100%;
+  }
+  .compare-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .compare-table tbody tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-gridline);
+  }
+  .compare-table td {
+    padding: 4px 12px;
+  }
+  .compare-table td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .compare-table td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    text-align: left;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+  .compare-table td:empty { display: none; }
+}
+
 .cs-footnote {
   font-size: 11px;
   font-style: italic;
