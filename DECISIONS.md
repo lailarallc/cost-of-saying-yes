@@ -276,6 +276,32 @@ Each entry:
 - **Scope:** every asset index.html loads: `style.css`, `app.js`, `plotly-basic.min.js`.
 - **Do not:** deploy a changed asset under its old version, or with no version.
 
+### 2026-12-11: The dash rule covers every visitor-facing output, not only the page
+- **Why:** the 2026-12-01 sweep covered the page; #4 covered API strings; the Excel workbook (Summary labels, footer) and the client report `<title>` still printed em dashes. HANDOFF 2026-12-01 listed the Excel labels as open.
+- **Scope:** rendered HTML, user-facing JS strings, API labels and errors, every string cell and footer in the Excel download, and the client-mode report. Code comments and docstrings stay as they are.
+- **Calls made without asking (for review):** labels read "Gross Revenue, Year 1" (the page's own form, "Where the money goes, Year 1"); separators read " | " (the page `<title>` form).
+- **Do not:** add a visitor-facing string to any of the five surfaces above with U+2014 or U+2013. `tests/test_excel.py` scans the workbook; `test_client_mode.py` checks only the report title, so the report body is unguarded.
+
+### 2026-12-11: Static Cinderhaven copy in index.html is pinned to the model by tests
+- **Why:** HANDOFF 2026-07-28 named the drift risk twice; nothing guarded it.
+- **Scope:** `TestStaticCaseStudyMatchesModel` covers the case-study table (each row within $1, rows foot to the net row, net and trough exact), the gap card, the verdict hero, and the verdict line's trough, Month-12 balance, receivable, receivable-adjusted net and projection.
+- **Not covered:** "Month 1" wording, the case-study insight paragraph ($53,109 Month-1 invoice and later figures), and the JS-rendered trough breakdown.
+- **Do not:** change a Cinderhaven figure in `index.html` without running `pytest tests`.
+
+### 2026-12-11: CI runs tests/ in its own workflow
+- **Why:** CI ran only `test_golden.py` and `test_client_mode.py`; 117 tests never gated a merge (code review, testing P2).
+- **Call made without asking (for review):** a new `tests.yml`, not a wider `golden.yml`, so the golden gate keeps its base-deps-only contract. Python 3.13 matches the Dockerfile. Not yet run on GitHub (batch run does not push).
+
+### 2026-12-11: Owner-class items left as they are (safe defaults)
+- README footer kept. The README template's footer ("data hygiene and analytics consulting...") conflicts with the README's own ("fractional CFO and launch economics advisory...") and the page's (2026-12-09, "data hygiene and process hygiene"). Company story: owner call.
+- ~~`requirements.txt` stays unpinned and `setup-flyctl@master` stays on the deploy path: dependency versions and the production path are not changed in a batch run.~~ Superseded 2026-12-12 (entry below).
+- client-mode install URL and secret name unchanged; only the hint text changed.
+
+### 2026-12-12: Requirements pinned to the locally resolved versions (NEEDS-YOU #31)
+- **Why:** Owner approved pins with no version change. `fastapi[standard]==0.136.1`, `openpyxl==3.1.5` (requirements.txt), `pytest==8.4.2`, `httpx==0.28.1` (requirements-dev.txt): the versions in the local Python 3.13 environment where all 130 tests pass. A pip dry-run resolves them on Linux for Python 3.13 (Dockerfile, tests.yml) and the dev pair on 3.12 (golden, client-mode).
+- **Call made without asking (for review):** "resolved" read as the local environment; the production image was not inspected (no live access), so if Fly had resolved a newer fastapi or openpyxl, the next deploy moves to these. Transitive deps (starlette, pydantic, uvicorn) stay unpinned. pip-audit not run (new tool).
+- **Scope:** requirements files only. `setup-flyctl` is pinned on its own branch, `claude/pin-flyctl-2026-12-12` (tag 1.6 by SHA; see HANDOFF).
+
 ---
 
 ## Reversed / Superseded

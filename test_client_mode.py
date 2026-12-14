@@ -74,3 +74,13 @@ def test_final_drops_watermark(cfg, tmp_path):
     result = client_mode.run(cfg, str(tmp_path / "out"), final=True)
     html = open(result["report"], encoding="utf-8").read()
     assert "ll-draft" not in html
+
+
+def test_report_title_has_no_em_or_en_dash(cfg, tmp_path):
+    """The client report is visitor-facing; its <title> follows the page's dash
+    rule (DECISIONS 2026-12-01)."""
+    import re
+    result = client_mode.run(cfg, str(tmp_path / "out"))
+    html = open(result["report"], encoding="utf-8").read()
+    title = re.search(r"<title>(.*?)</title>", html).group(1)
+    assert "\u2014" not in title and "\u2013" not in title, title

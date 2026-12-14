@@ -271,3 +271,70 @@ class TestHealthEndpoint:
         response = client.get("/api/health")
         assert response.status_code == 200
         assert response.json() == {"status": "ok"}
+
+
+# ---------------------------------------------------------------------------
+# Static Cinderhaven copy in index.html must agree with the model
+# ---------------------------------------------------------------------------
+
+class TestStaticCaseStudyMatchesModel:
+    """The Case Study tab and the pre-rendered verdict hard-code the Cinderhaven
+    figures in HTML, while the Live Model renders them from the API. Nothing tied
+    the two together (HANDOFF 2026-07-28), so a model change could leave the case
+    study printing stale numbers. These tests pin the HTML to the model."""
+
+    @staticmethod
+    def _html():
+        from pathlib import Path
+        return (Path(__file__).resolve().parent.parent / "static" / "index.html").read_text(encoding="utf-8")
+
+    @staticmethod
+    def _dollars(text):
+        """'−$16,000' -> -16000 (the page uses U+2212 for minus)."""
+        sign = -1 if text.strip()[0] in "\u2212-" else 1
+        return sign * int(text.replace("\u2212", "").replace("-", "").replace("$", "").replace(",", "").strip())
+
+    def _model(self):
+        data = client.post("/api/calculate", json=VALID_PAYLOAD).json()["realistic"]
+        return data["line_items"], data["summary"]["net_cash_impact_year1"], data["trough_value"]
+
+    def test_case_study_table_rows_match_line_items(self):
+        import re
+        html = self._html()
+        table = re.search(r'<table class="cs-table">(.*?)</table>', html, re.S).group(1)
+        amounts = [
+            self._dollars(re.sub(r"<[^>]+>", "", a))
+            for a in re.findall(r'<td class="cs-table-amount[^"]*">(.*?)</td>', table, re.S)
+        ]
+        items, net, trough = self._model()
+        # rows, then the net total, then the peak trough
+        assert len(amounts) == len(items) + 2, amounts
+        for shown, item in zip(amounts, items):
+            # whole-dollar rows are rounded by largest remainder, so each row is
+            # within $1 of the model's cent figure
+            assert abs(shown - item["amount"]) < 1, (item["label"], shown, item["amount"])
+        assert sum(amounts[:-2]) == amounts[-2], "case study rows do not foot to the net row"
+        assert amounts[-2] == round(net)
+        assert amounts[-1] == round(trough)
+
+    def test_gap_card_and_verdict_hero_match_model(self):
+        import re
+        html = self._html()
+        _, net, trough = self._model()
+        gross = VALID_PAYLOAD["broker_projection_year1"]
+        gap = [self._dollars(v) for v in re.findall(r'<div class="cs-gap-value[^"]*">([^<]+)</div>', html)]
+        assert gap == [gross, round(trough)]
+        hero_broker = re.search(r'id="verdict-broker-value">([^<]+)<', html).group(1)
+        hero_trough = re.search(r'id="verdict-trough-value">([^<]+)<', html).group(1)
+        assert self._dollars(hero_broker) == gross
+        assert self._dollars(hero_trough) == round(trough)
+        line = re.search(r'id="verdict-line">(.*?)</p>', html, re.S).group(1)
+        assert f"${abs(round(trough)):,}" in line
+        assert f"\u2212${abs(round(net)):,}" in line
+        # the receivable still owed at Month 12, and the Year 1 net once it is counted
+        data = client.post("/api/calculate", json=VALID_PAYLOAD).json()["realistic"]
+        uncollected = -data["summary"]["uncollected_at_year_end"]
+        flat = " ".join(line.split())
+        assert f"${round(uncollected):,} invoiced and not yet collected" in flat
+        assert f"Year 1 nets to ${round(net + uncollected):,}" in flat
+        assert f"The ${gross:,} projection" in flat

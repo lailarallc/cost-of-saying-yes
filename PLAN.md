@@ -7,11 +7,33 @@ session. For session-by-session state, see HANDOFF.md.
 
 ## Goal
 
-No active arc. Tool is complete and deployed.
+Improvement pass (2026-12-11): close the HANDOFF items that code can close (Excel and client-report dashes, the unguarded static case study), and make CI run the full suite.
+
+## Why this arc, why now
+
+Scheduled review, overdue since 2026-10-25. No owner interview (batch run); open HANDOFF items stood in for owner concerns. Audit found: the downloaded workbook still printed em dashes; the Case Study tab and the pre-rendered verdict hard-code the example's figures with nothing checking them against the model; CI ran only the golden and client-mode files, never `tests/`; the client-mode workflow's missing-secret hint told the reader to set a repo-level secret (fleet rule forbids it) and named the wrong pinned version; README started the server with bare `uvicorn`.
 
 ## Tasks
 
-(none — Arc 7 lead gen push is handled outside Claude Code)
+- [x] Excel Summary labels, Excel footer and client report title carry no em or en dashes; tests scan every workbook cell and footer, and the report title
+- [x] Tests pin the case-study table, gap card and verdict copy in `static/index.html` to `/api/calculate`
+- [x] New `tests` CI workflow runs `pytest tests` (public deps, no secrets)
+- [x] client-mode workflow: version text v0.2.2; hint points at the org-level secret
+- [x] README: `python -m uvicorn`; every test file and CI gate named
+
+## Out of scope
+
+- Case study table at 375px: needs a browser pass; this batch run had none (still open from HANDOFF 2026-12-02).
+- Re-recording the launch-cost tool video: owner task.
+- ~~`requirements.txt` unpinned; deploy workflow uses `setup-flyctl@master`~~: both done 2026-12-12 on owner approval (pins on this branch; flyctl pin on `claude/pin-flyctl-2026-12-12`).
+- README restructure to the README template, and its footer: footer wording conflicts with the page's (owner call).
+- Inline imports in the new tests; client report body dash scan (code review P3, below the confidence gate).
+
+## Definition of done
+
+- `pytest -q` passes locally (130); `pytest tests -q` passes (120); golden 4/4; client-mode 6/6; drift gate clean.
+- Changing one case-study row or the $43,550 receivable in `index.html` by $1 fails the suite (checked by hand).
+- No string cell or footer in the workbook contains U+2014 or U+2013 (test).
 
 ---
 
@@ -77,6 +99,14 @@ Each entry records what was found, what was fixed, and when to
 check again.
 
 <!-- Entries are added by /improve — don't delete this section -->
+
+### 2026-12-11 — Improvement pass (batch, no owner interview)
+- **Trigger:** Scheduled review, overdue since 2026-10-25.
+- **What was reviewed:** workflow files, code, tests, CI workflows, README, git history (gitleaks), plus a code review (correctness, testing, standards/maintainability).
+- **What was fixed:** dashes in the Excel workbook and client report title; tests pinning the static case study and verdict copy to the model; a `tests` CI workflow; client-mode workflow text; README run and test instructions.
+- **Result:** 130 tests pass locally (126 at start). Branch `claude/improve-2026-12-11`, local commits only, not pushed or deployed.
+- **Deferred:** 375px case-study check, unpinned deps, `setup-flyctl@master`, README footer and template, two P3 review findings.
+- **Next review:** 2027-01-08 (active: commits on 2026-12-09).
 
 ### 2026-07-27 — Improvement pass (full: audit + fix + deploy)
 - **Trigger:** User-initiated (improve + code review + UI review, run twice — before and after shipping the verdict-first redesign).

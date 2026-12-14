@@ -563,3 +563,28 @@ still contain em dashes.
 **State:** live at v=19. No fetched consumer main holds the old rows (grep of canonical_values.json). The old figures are now on the retired list (another session).
 
 **Next:** look at the case study table at 375px. Re-record the launch-cost tool video and the retail-readiness-launch video.
+
+---
+
+## 2026-12-11: /improve batch pass (no owner interview)
+
+**Branch:** `claude/improve-2026-12-11`, worktree `C:\Users\mssha\projects\published\cost-of-saying-yes-improve-2026-12-11`. Local commits only: not pushed, merged or deployed.
+
+**Did:** removed em dashes from the Excel workbook (Summary labels, footer) and the client report title; added tests pinning the static case study and verdict copy to the model; added a `tests` CI workflow; fixed the client-mode workflow's version text and missing-secret hint; README now says `python -m uvicorn` and names every test file. Code review: 3 reviewers, 2 findings fixed, 2 P3 left.
+
+**State:** 130 tests pass locally (126 at start); drift gate clean; gitleaks clean over 128 commits.
+
+**Needs you:**
+- Merge and deploy: the branch changes the Excel download (visitor-visible), so it deploys on push.
+- README footer: three different taglines (README, README template, page). Pick one.
+- ~~Deploy workflow runs `superfly/flyctl-actions/setup-flyctl@master` (unpinned, production path). Pin to a tag?~~ Done 2026-12-12 on branch `claude/pin-flyctl-2026-12-12`.
+- ~~`requirements.txt` has no version pins~~ Pinned 2026-12-12 (a9dda37). Still open: no audit run (pip-audit not installed); transitive deps unpinned.
+
+**Next:** look at the case study table at 375px. Re-record the launch-cost tool video.
+
+## 2026-12-12: NEEDS-YOU fix brief
+
+- 2026-12-12: #31 PARTIAL — requirements.txt and requirements-dev.txt pinned to the locally resolved versions (a9dda37); pip-audit BLOCKED (new tool).
+- 2026-12-12: #23 DONE on branch `claude/pin-flyctl-2026-12-12` (worktree `cost-of-saying-yes-pin-flyctl-2026-12-12`, ab34be2): `setup-flyctl` pinned to ed8efb3 (tag 1.6, = v1, node24). Latest published release 1.5 is node20, so 1.6 was taken. flyctl CLI itself still floats (`version` defaults to latest).
+- 2026-12-12: #52 HELD — taglines untouched.
+- Tests: tests/ 120, golden 4, client-mode 6 passed before and after (130).

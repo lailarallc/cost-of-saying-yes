@@ -75,7 +75,7 @@ def _set_print_settings(ws, last_row: int, last_col: int) -> None:
     ws.page_setup.fitToWidth = 1
     ws.page_setup.fitToHeight = 0
     ws.page_setup.paperSize = ws.PAPERSIZE_LETTER
-    ws.oddFooter.left.text = "Confidential — Lailara LLC"
+    ws.oddFooter.left.text = "Confidential | Lailara LLC"
     ws.oddFooter.right.text = "Page &P of &N"
 
 
@@ -119,14 +119,14 @@ def _build_summary_sheet(wb: Workbook, scenarios: dict) -> None:
     # row here without also adding it to the summary dict — a missing row makes the
     # tab read as a subtraction that does not reconcile.
     rows = [
-        ("Gross Revenue — Year 1",                  "gross_revenue_year1",     "currency"),
-        ("Total Deductions — Year 1",               "total_deductions_year1",  "neg_currency"),
-        ("Net Revenue — Year 1",                    "net_revenue_year1",       "currency"),
+        ("Gross Revenue, Year 1",                   "gross_revenue_year1",     "currency"),
+        ("Total Deductions, Year 1",                "total_deductions_year1",  "neg_currency"),
+        ("Net Revenue, Year 1",                     "net_revenue_year1",       "currency"),
         ("Upfront Investment",                      "upfront_investment",      "neg_currency"),
-        ("COGS — Year 1",                           "cogs_year1",              "neg_currency"),
-        ("Ops Overhead — Year 1",                   "ops_overhead_year1",      "neg_currency"),
+        ("COGS, Year 1",                            "cogs_year1",              "neg_currency"),
+        ("Ops Overhead, Year 1",                    "ops_overhead_year1",      "neg_currency"),
         ("Uncollected at Year End (payment terms)", "uncollected_at_year_end", "neg_currency"),
-        ("Net Cash Impact — Year 1",                "net_cash_impact_year1",   "neg_currency"),
+        ("Net Cash Impact, Year 1",                 "net_cash_impact_year1",   "neg_currency"),
         ("Break-Even Month",                        "break_even_month",        "plain"),
         ("Peak Cash Trough",                        "trough_value",            "neg_currency"),
         ("Trough Month",                            "trough_month",            "plain"),

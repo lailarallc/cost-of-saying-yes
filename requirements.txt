@@ -1,2 +1,2 @@
-fastapi[standard]
-openpyxl
+fastapi[standard]==0.136.1
+openpyxl==3.1.5

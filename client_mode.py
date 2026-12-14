@@ -86,7 +86,7 @@ def _report_html(config, deal, scenarios, breakeven, provenance, *, draft):
     )
     return f"""<!doctype html><html lang=en><head><meta charset=utf-8>
 <meta name=viewport content="width=device-width, initial-scale=1">
-<title>Launch Economics — {esc(config.client_name)}</title><style>
+<title>Launch Economics | {esc(config.client_name)}</title><style>
 :root{{--s:{P.LL_SERIF};--f:{P.LL_SANS}}}*{{box-sizing:border-box}}
 body{{margin:0;background:{P.LL_CANVAS};color:{P.LL_TEXT};font-family:var(--f);line-height:1.6}}
 .ll-page{{position:relative;z-index:1;max-width:{P.LL_MAX_WIDTH};margin:0 auto;padding:48px 24px}}
