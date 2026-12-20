@@ -3,8 +3,6 @@
 # falls: give a figure a key (or stop printing it) and delete its row. listed=yes: the read map names it, and
 # U19 owes its key; listed=no: U22 works it down. Generated from the 2026-11-15 manifest pass.
 file_line	printed	exact_value	meaning	source	kind	listed
-README.md:64	5 product lines	5	product-line count	reference/canonical_values.json universe.product_lines.all_time	prose-only	no
-README.md:64	6 retailers	6	retailer count	reference/canonical_values.json universe.retailers.all_time	prose-only	no
 README.md:65	4-SKU	4	SKUs in launch subset	static/app.js:18	assumption	no
 README.md:9	$156K	156352	working capital needed = magnitude of peak cash trough, month 1	model/defaults.py:80 CINDERHAVEN_VALIDATED.peak_cash_trough	assumption	no
 model/defaults.py:10	chargeback_rate_steady: 0.01	1	Walmart chargeback rate months 4-12	constant RETAILER_DEFAULTS.walmart	assumption	no
