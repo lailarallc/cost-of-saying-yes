@@ -588,3 +588,15 @@ still contain em dashes.
 - 2026-12-12: #23 DONE on branch `claude/pin-flyctl-2026-12-12` (worktree `cost-of-saying-yes-pin-flyctl-2026-12-12`, ab34be2): `setup-flyctl` pinned to ed8efb3 (tag 1.6, = v1, node24). Latest published release 1.5 is node20, so 1.6 was taken. flyctl CLI itself still floats (`version` defaults to latest).
 - 2026-12-12: #52 HELD — taglines untouched.
 - Tests: tests/ 120, golden 4, client-mode 6 passed before and after (130).
+
+## 2026-12-20 10:43
+
+**What changed:** Fly deploys wait for the full test suite, and setup-flyctl is pinned to 1.6
+
+**Why:** A failing test could still reach the live app, and the deploy tool was an unpinned master (NEEDS-YOU #144).
+
+**State:** Workflow files only; no app code or figure changed. The suite runs on this PR and again before every deploy.
+
+**Next:** Nothing open from this change.
+
+---
