@@ -312,3 +312,7 @@ When a decision is overturned:
 3. Note the link in both directions
 
 This preserves the history of why something is the way it is.
+
+## 2026-12-20 — Page footer uses the README footer line
+
+Owner ruling (OPEN-ITEMS #9): static/index.html's footer now reads the README line ("data and process hygiene for data operations, AI auditing and training, and business intelligence"), replacing "data hygiene and process hygiene".
