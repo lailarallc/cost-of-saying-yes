@@ -624,3 +624,15 @@ still contain em dashes.
 **Next:** None for this item.
 
 ---
+
+## 2026-12-20 22:29
+
+**Started from:** Footer change shipped (PR #15); OPEN-ITEMS #72, the pytest bump, was open.
+
+**Did:** Bumped dev-only pytest to 9.0.3 (PR #17) and logged it (PR #18). In OPEN-ITEMS.md, parked 14 and 70, closed 72 and fixed the count line. Checked local clones' `origin/main` for the same pin.
+
+**State:** main is green on every workflow, including live-375; site returns 200. 130 tests pass. Local checkout still sits on `labels-teal-2026-12-14`, whose remote branch is gone.
+
+**Next:** Nothing open here. The old pytest pin remains in seven other repos: 8.4.2 in voidfinder-sales-penetration, doormath-sales-penetration, spinrate-sales-penetration, dimension-weight-integrity, edi-reconciliation-tool and recall-blast-radius; 8.2.2 in the-question-engine. Not yet in OPEN-ITEMS.md.
+
+---
