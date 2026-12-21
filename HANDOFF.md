@@ -612,3 +612,15 @@ still contain em dashes.
 **Next:** None for this item.
 
 ---
+
+## 2026-12-20 22:22
+
+**What changed:** Dev-only pytest bumped 8.4.2 to 9.0.3 (PR #17, a5c0639)
+
+**Why:** Clears PYSEC-2026-1845, found by pip-audit (OPEN-ITEMS #72).
+
+**State:** 130 tests pass on 9.0.3; pip-audit on requirements-dev.txt is clean. Deploy green, live 200. App dependencies unchanged.
+
+**Next:** None for this item.
+
+---
