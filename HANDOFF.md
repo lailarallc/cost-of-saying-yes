@@ -600,3 +600,15 @@ still contain em dashes.
 **Next:** Nothing open from this change.
 
 ---
+
+## 2026-12-20 20:33
+
+**What changed:** Page footer uses the README footer line (PR #15, 381598c)
+
+**Why:** OPEN-ITEMS #9 owner ruling.
+
+**State:** Live on launch-cost.lailarallc.com; 130 tests pass.
+
+**Next:** None for this item.
+
+---
