@@ -636,3 +636,15 @@ still contain em dashes.
 **Next:** Nothing open here. The old pytest pin remains in seven other repos: 8.4.2 in voidfinder-sales-penetration, doormath-sales-penetration, spinrate-sales-penetration, dimension-weight-integrity, edi-reconciliation-tool and recall-blast-radius; 8.2.2 in the-question-engine. Not yet in OPEN-ITEMS.md.
 
 ---
+
+## 2026-12-21 12:30
+
+**What changed:** `permissions: contents: read` in every workflow that lacked it.
+
+**Why:** OPEN-ITEMS #75. The code scan asks each workflow to say how little access its token needs.
+
+**State:** Workflow files only; no app code or figure changed.
+
+**Next:** Nothing open from this change.
+
+---
