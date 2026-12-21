@@ -316,3 +316,7 @@ This preserves the history of why something is the way it is.
 ## 2026-12-20 — Page footer uses the README footer line
 
 Owner ruling (OPEN-ITEMS #9): static/index.html's footer now reads the README line ("data and process hygiene for data operations, AI auditing and training, and business intelligence"), replacing "data hygiene and process hygiene".
+
+## 2026-12-20: pytest pin moves to 9.0.3
+
+Supersedes the `pytest==8.4.2` part of the 2026-12-12 pins entry. Owner ruling (OPEN-ITEMS #72), to clear PYSEC-2026-1845. The other three pins stand.
