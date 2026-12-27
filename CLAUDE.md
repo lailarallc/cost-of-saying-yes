@@ -40,8 +40,6 @@ FAILURES.md as relevant.
 - No hedging that softens a real finding
 
 <!-- OPTIONAL: Data science / reporting projects — uncomment if relevant:
-- Economist style for written deliverables: sober, declarative,
-  data-forward
 - Charts must be readable by non-data-scientist, non-researcher
   audiences
 -->
